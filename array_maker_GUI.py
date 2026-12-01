@@ -61,6 +61,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.array_dropdown.addItems(self.arrays)
         self.main_window.addWidget(self.array_dropdown)
 
+        self.setLayout(self.main_window)
+
     def create_connections(self):
         # Connect buttons to respective functions
 
