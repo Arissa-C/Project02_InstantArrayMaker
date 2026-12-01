@@ -13,10 +13,15 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         super().__init__()
 
         # Main attributes
+        self.working_meshes = []
+        self.setWindowTitle("Array Maker 9000")
+        self.setWindowFlag(QtCore.Qt.WindowType.Tool)
 
         # Create submenus and generators
 
         # Call layout and connections
+        self.create_layout()
+        self.create_connections()
 
     def create_layout(self):
         # Overall window layout, smaller sections and widgets added here
