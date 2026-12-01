@@ -24,7 +24,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # MAIN MENU FEATURES
         # Button, add mesh (to working list)
         # Button, remove mesh (from working list)
-        # Button, reset user parameters
+        # Button, reset user-defined parameters
         # Button, create final mesh in Maya scene
         # Dropdown menu, select array type
         #   Default to linear array
@@ -34,16 +34,34 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def create_connections(self):
         # Connect buttons to respective functions
 
+        # add
+        # remove
+        # reset
         # create
         # change_menu
         pass
 
-    def create(self, value):
+    def add_mesh(self):
+        # Add mesh to working list
+        # INPUT: selected mesh in Maya
+        pass
+
+    def remove_mesh(self):
+        # Remove mesh from working list
+        # INPUT: selected mesh in Maya
+        pass
+
+    def reset_values(self):
+        # Reset user-defined parameters
+        # INPUT: value given by array selector dropdown
+        pass
+
+    def create(self):
         # Create mesh in Maya
         # INPUT: value given by array selector dropdown
         pass
 
-    def change_menu(self, value):
+    def change_menu(self):
         # Change GUI to display correct submenu
         # INPUT: value given by array selector dropdown
         pass
