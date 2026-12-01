@@ -32,16 +32,33 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create_layout(self):
         # Overall window layout, smaller sections and widgets added here
+        self.main_window = QtWidgets.QVBoxLayout()
 
         # MAIN MENU FEATURES
         # Button, add mesh (to working list)
         # Button, remove mesh (from working list)
         # Button, reset user-defined parameters
         # Button, create final mesh in Maya scene
+        self.add_btn = QtWidgets.QPushButton("Add Selected Mesh")
+        self.remove_btn = QtWidgets.QPushButton("Remove Selected Mesh")
+        self.reset_btn = QtWidgets.QPushButton("Reset")
+        self.create_btn = QtWidgets.QPushButton("Create")
+        self.main_window.addWidget(self.add_btn)
+        self.main_window.addWidget(self.remove_btn)
+        self.main_window.addWidget(self.reset_btn)
+        self.main_window.addWidget(self.create_btn)
+
         # Dropdown menu, select array type
         #   Default to linear array
         #   Add correct array submenu to GUI (Call change_menu?)
-        pass
+        self.array_dropdown = QtWidgets.QComboBox()
+        self.array_dropdown.addItems([
+            "Linear",
+            "Radial",
+            "Curve",
+            "Scatter"
+        ])
+        self.main_window.addWidget(self.array_dropdown)
 
     def create_connections(self):
         # Connect buttons to respective functions
