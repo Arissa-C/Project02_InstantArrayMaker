@@ -12,14 +12,38 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def __init__(self):
         super().__init__()
 
-    def create_layout(self):
-        pass
+        # Main attributes
 
-    def _form_ui(self):
+        # Create submenus and generators
+
+        # Call layout and connections
+
+    def create_layout(self):
+        # Overall window layout, smaller sections and widgets added here
+
+        # MAIN MENU FEATURES
+        # Button, add mesh (to working list)
+        # Button, remove mesh (from working list)
+        # Button, reset user parameters
+        # Button, create final mesh in Maya scene
+        # Dropdown menu, select array type
+        #   Default to linear array
+        #   Add correct array submenu to GUI (Call change_menu?)
         pass
 
     def create_connections(self):
+        # Connect buttons to respective functions
+
+        # create
+        # change_menu
         pass
 
-    def create(self):
+    def create(self, value):
+        # Create mesh in Maya
+        # INPUT: value given by array selector dropdown
+        pass
+
+    def change_menu(self, value):
+        # Change GUI to display correct submenu
+        # INPUT: value given by array selector dropdown
         pass
