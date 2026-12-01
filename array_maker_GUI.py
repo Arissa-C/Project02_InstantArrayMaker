@@ -65,13 +65,11 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create_connections(self):
         # Connect buttons to respective functions
-
-        # add
-        # remove
-        # reset
-        # create
+        self.add_btn.clicked.connect(self.add_mesh)
+        self.remove_btn.clicked.connect(self.remove_mesh)
+        self.reset_btn.clicked.connect(self.reset_values)
+        self.create_btn.clicked.connect(self.create)
         self.array_dropdown.activated.connect(self.change_menu)
-        pass
 
     def add_mesh(self):
         # Add mesh to working list
