@@ -1,8 +1,11 @@
 import importlib
 
-
 from PySide2 import QtWidgets, QtCore
 from shiboken2 import wrapInstance
+from linear_array import LinearArray
+from radial_array import RadialArray
+from curve_array import CurveArray
+from scatter_array import ScatterArray
 
 import maya.OpenMayaUI as omui
 
@@ -18,6 +21,10 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
 
         # Create submenus and generators
+        self.linear_array = LinearArray()
+        self.radial_array = RadialArray()
+        self.curve_array = CurveArray()
+        self.scatter_array = ScatterArray()
 
         # Call layout and connections
         self.create_layout()
