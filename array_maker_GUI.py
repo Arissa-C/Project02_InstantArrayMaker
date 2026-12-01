@@ -25,6 +25,12 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.radial_array = RadialArray()
         self.curve_array = CurveArray()
         self.scatter_array = ScatterArray()
+        self.arrays = [
+            "Linear",
+            "Radial",
+            "Curve",
+            "Scatter"
+        ]
 
         # Call layout and connections
         self.create_layout()
@@ -52,12 +58,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         #   Default to linear array
         #   Add correct array submenu to GUI (Call change_menu?)
         self.array_dropdown = QtWidgets.QComboBox()
-        self.array_dropdown.addItems([
-            "Linear",
-            "Radial",
-            "Curve",
-            "Scatter"
-        ])
+        self.array_dropdown.addItems(self.arrays)
         self.main_window.addWidget(self.array_dropdown)
 
     def create_connections(self):
@@ -67,7 +68,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # remove
         # reset
         # create
-        # change_menu
+        self.array_dropdown.activated.connect(self.change_menu)
         pass
 
     def add_mesh(self):
@@ -90,7 +91,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # INPUT: value given by array selector dropdown
         pass
 
-    def change_menu(self):
+    def change_menu(self, index):
         # Change GUI to display correct submenu
-        # INPUT: value given by array selector dropdown
-        pass
+        # INPUT: new index of array selector dropdown
+        print(f"Changed to {self.arrays[index]}")
