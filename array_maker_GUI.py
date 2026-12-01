@@ -95,3 +95,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # Change GUI to display correct submenu
         # INPUT: new index of array selector dropdown
         print(f"Changed to {self.arrays[index]}")
+
+
+# Instantiate GUI and run
+arrayGUI1 = ArrayMakerGUI()
+arrayGUI1.show()
