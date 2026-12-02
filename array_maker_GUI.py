@@ -75,12 +75,16 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def add_mesh(self):
         # Add selected mesh to working list
         # Grab selected mesh via helper method
-        pass
+        mesh = self.get_selected_mesh()
+        if mesh not in self.working_meshes:
+            self.working_meshes.append(mesh)
 
     def remove_mesh(self):
         # Remove selected mesh from working list
         # Grab selected mesh via helper method
-        pass
+        mesh = self.get_selected_mesh()
+        if mesh in self.working_meshes:
+            self.working_meshes.remove(mesh)
 
     def get_selected_mesh(self):
         # Return reference to selected object
