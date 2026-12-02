@@ -25,6 +25,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.radial_array = RadialArray()
         self.curve_array = CurveArray()
         self.scatter_array = ScatterArray()
+        # Improve method to tie dropdown entries to submenu objects
         self.arrays = [
             "Linear",
             "Radial",
@@ -72,13 +73,17 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.array_dropdown.activated.connect(self.change_menu)
 
     def add_mesh(self):
-        # Add mesh to working list
-        # INPUT: selected mesh in Maya
+        # Add selected mesh to working list
+        # Grab selected mesh via helper method
         pass
 
     def remove_mesh(self):
-        # Remove mesh from working list
-        # INPUT: selected mesh in Maya
+        # Remove selected mesh from working list
+        # Grab selected mesh via helper method
+        pass
+
+    def get_selected_mesh(self):
+        # Return reference to selected object
         pass
 
     def reset_values(self):
