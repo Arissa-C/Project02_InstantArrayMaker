@@ -62,6 +62,9 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.array_dropdown.addItems(self.arrays)
         self.main_window.addWidget(self.array_dropdown)
 
+        # Addwidget default submenu here (linear array)
+        self.main_window.addWidget(self.linear_array.get_submenu())
+
         self.setLayout(self.main_window)
 
     def create_connections(self):

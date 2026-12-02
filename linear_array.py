@@ -4,7 +4,19 @@ from PySide2 import QtWidgets, QtCore
 
 
 class LinearArray():
-    pass
 
     def __init__(self):
         super().__init__()
+
+    def get_submenu(self):
+        # Return submenu for display
+        # Called by main GUI
+        submenu_form_layout = QtWidgets.QFormLayout()
+
+        # Features here
+
+        # Nest within groupbox
+        submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
+        submenu_group_box.setLayout(submenu_form_layout)
+
+        return submenu_group_box
