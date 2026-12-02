@@ -7,9 +7,8 @@ class LinearArray():
 
     def __init__(self):
         super().__init__()
-        # User-defined Parameters
+        # USER-DEFINED PARAMETERS
         # Total number of copies
-        # Dimensions (1-3)
         # X enabled
         # Spacing X
         # Y enabled
