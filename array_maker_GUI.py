@@ -73,21 +73,24 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.array_dropdown.activated.connect(self.change_menu)
 
     def add_mesh(self):
-        # Add selected mesh to working list
+        # Add selected meshes to working list
         # Grab selected mesh via helper method
-        mesh = self.get_selected_mesh()
-        if mesh not in self.working_meshes:
-            self.working_meshes.append(mesh)
+        meshes = self.get_selected_meshes()
+        for mesh in meshes:
+            if mesh not in self.working_meshes:
+                self.working_meshes.append(mesh)
 
     def remove_mesh(self):
-        # Remove selected mesh from working list
+        # Remove selected meshes from working list
         # Grab selected mesh via helper method
-        mesh = self.get_selected_mesh()
-        if mesh in self.working_meshes:
-            self.working_meshes.remove(mesh)
+        meshes = self.get_selected_meshes()
+        for mesh in meshes:
+            if mesh in self.working_meshes:
+                self.working_meshes.remove(mesh)
 
-    def get_selected_mesh(self):
-        # Return reference to selected object
+    def get_selected_meshes(self):
+        # Return list of selected objects
+        # Use ls -sl
         pass
 
     def reset_values(self):
