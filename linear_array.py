@@ -7,6 +7,15 @@ class LinearArray():
 
     def __init__(self):
         super().__init__()
+        # User-defined Parameters
+        # Total number of copies
+        # Dimensions (1-3)
+        # X enabled
+        # Spacing X
+        # Y enabled
+        # Spacing Y
+        # Z enabled
+        # Spacing Z
 
     def get_submenu(self):
         # Return submenu for display
