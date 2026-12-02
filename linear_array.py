@@ -8,13 +8,13 @@ class LinearArray():
     def __init__(self):
         super().__init__()
         # USER-DEFINED PARAMETERS
-        # Total number of copies
-        # X enabled
-        # Spacing X
-        # Y enabled
-        # Spacing Y
-        # Z enabled
-        # Spacing Z
+        # Total number of copies (slider/dspinbox)
+        # X enabled (checkbox)
+        # Spacing X (slider/dspinbox)
+        # Y enabled (checkbox)
+        # Spacing Y (slider/dspinbox)
+        # Z enabled (checkbox)
+        # Spacing Z (slider/dspinbox)
 
     def get_submenu(self):
         # Return submenu for display
