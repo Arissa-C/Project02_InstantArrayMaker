@@ -24,7 +24,7 @@ class CurveArray():
         # Features here
 
         # Nest within groupbox
-        submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
+        submenu_group_box = QtWidgets.QGroupBox("Curve Array Parameters")
         submenu_group_box.setLayout(submenu_form_layout)
 
         return submenu_group_box

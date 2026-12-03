@@ -4,16 +4,13 @@ from PySide2 import QtWidgets, QtCore
 
 
 class RadialArray():
-    pass
 
     def __init__(self):
         super().__init__()
         # USER-DEFINED PARAMETERS
         # Total number of copies (slider/dspinbox)
-        # Axes (dropdown)
-        #   Circle XY
-        #   Circle XZ
-        #   Circle YZ
+        # Type (dropdown)
+        #   Circle
         #   Sphere
         # Distance from center (slider/dspinbox)
 
