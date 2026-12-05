@@ -45,28 +45,13 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.radial_array = radial_array.RadialArray()
         self.curve_array = curve_array.CurveArray()
         self.scatter_array = scatter_array.ScatterArray()
-        # Must improve method to tie names (dropdown entries)
-        # to actual array objects (for method calls)
-        # and submenu objects. Very messy implementation right now
         self.arrays = [
             self.linear_array,
             self.radial_array,
             self.curve_array,
             self.scatter_array
         ]
-        self.array_submenus = [
-            self.linear_array.get_submenu(),
-            self.radial_array.get_submenu(),
-            self.curve_array.get_submenu(),
-            self.scatter_array.get_submenu()
-        ]
-        self.array_names = [
-            "Linear",
-            "Radial",
-            "Curve",
-            "Scatter"
-        ]
-        self.current_submenu = self.array_submenus[0]
+        self.current_submenu = self.arrays[0].get_submenu()
 
         # Call layout and connections
         self.create_layout()
@@ -94,7 +79,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         #   Default to linear array
         #   Add correct array submenu to GUI (Call change_menu?)
         self.array_dropdown = QtWidgets.QComboBox()
-        self.array_dropdown.addItems(self.array_names)
+        self.array_dropdown.addItems(
+            [array.get_name() for array in self.arrays])
         self.main_window.addWidget(self.array_dropdown)
 
         # Addwidget default submenu here (linear array)
@@ -141,7 +127,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # INPUT: new index of array selector dropdown
         self.current_submenu.hide()
         self.main_window.removeWidget(self.current_submenu)
-        self.current_submenu = self.array_submenus[index]
+        self.current_submenu = self.arrays[index].get_submenu()
         self.main_window.addWidget(self.current_submenu)
         self.current_submenu.show()
 
