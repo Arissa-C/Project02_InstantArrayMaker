@@ -26,7 +26,7 @@ class LinearArray():
         self.y_enabled = True
         self.y_copies = 3
         self.y_spacing = 3
-        self.z_enabled = False
+        self.z_enabled = True
         self.z_copies = 3
         self.z_spacing = 3
 
@@ -38,12 +38,33 @@ class LinearArray():
         # Features here
         check_row = QtWidgets.QHBoxLayout()
         self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
+        self.x_enable_checkbox.setCheckState(self.x_enabled)
         check_row.addWidget(self.x_enable_checkbox)
         self.y_enable_checkbox = QtWidgets.QCheckBox("Y Enabled")
+        self.y_enable_checkbox.setCheckState(self.y_enabled)
         check_row.addWidget(self.y_enable_checkbox)
         self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
+        self.z_enable_checkbox.setCheckState(self.z_enabled)
         check_row.addWidget(self.z_enable_checkbox)
         submenu_layout.addLayout(check_row)
+        submenu_layout.addSpacing(10)
+
+        copies_row_label = QtWidgets.QLabel("Copies per axis")
+        copies_row = QtWidgets.QHBoxLayout()
+        self.x_copies_input = QtWidgets.QSpinBox()
+        self.x_copies_input.setMinimum(1)
+        self.x_copies_input.setValue(3)
+        copies_row.addWidget(self.x_copies_input)
+        self.y_copies_input = QtWidgets.QSpinBox()
+        self.y_copies_input.setMinimum(1)
+        self.y_copies_input.setValue(3)
+        copies_row.addWidget(self.y_copies_input)
+        self.z_copies_input = QtWidgets.QSpinBox()
+        self.z_copies_input.setMinimum(1)
+        self.z_copies_input.setValue(3)
+        copies_row.addWidget(self.z_copies_input)
+        submenu_layout.addWidget(copies_row_label)
+        submenu_layout.addLayout(copies_row)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
@@ -60,11 +81,14 @@ class LinearArray():
     def create_array(self, working_meshes, final_name):
         # Create linear array
         # INPUT: working mesh list, final group name
-        
+
         # Determine copies on each axis based on enabled checkboxes
-        x_range = self.x_copies if self.x_enable_checkbox.isChecked() else 1
-        y_range = self.y_copies if self.y_enable_checkbox.isChecked() else 1
-        z_range = self.z_copies if self.z_enable_checkbox.isChecked() else 1
+        x_range = self.x_copies_input.value()\
+            if self.x_enable_checkbox.isChecked() else 1
+        y_range = self.y_copies_input.value()\
+            if self.y_enable_checkbox.isChecked() else 1
+        z_range = self.z_copies_input.value()\
+            if self.z_enable_checkbox.isChecked() else 1
 
         # Duplicate working meshes and group into reference group
         # Preserves relative transforms of original meshes
