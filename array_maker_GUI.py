@@ -1,6 +1,8 @@
 import importlib
 
 from PySide2 import QtWidgets, QtCore
+import maya.cmds as cmds
+
 from shiboken2 import wrapInstance
 from linear_array import LinearArray
 from radial_array import RadialArray
@@ -78,7 +80,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def add_mesh(self):
         # Add selected meshes to working list
         # Grab selected mesh via helper method
-        meshes = self.get_selected_meshes()
+        meshes = cmds.ls(sl=True)
         for mesh in meshes:
             if mesh not in self.working_meshes:
                 self.working_meshes.append(mesh)
@@ -86,15 +88,10 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def remove_mesh(self):
         # Remove selected meshes from working list
         # Grab selected mesh via helper method
-        meshes = self.get_selected_meshes()
+        meshes = cmds.ls(sl=True)
         for mesh in meshes:
             if mesh in self.working_meshes:
                 self.working_meshes.remove(mesh)
-
-    def get_selected_meshes(self):
-        # Return list of selected objects
-        # Use ls -sl
-        pass
 
     def reset_values(self):
         # Reset user-defined parameters
