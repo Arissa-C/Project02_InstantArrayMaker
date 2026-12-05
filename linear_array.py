@@ -20,14 +20,14 @@ class LinearArray():
         # Z enabled (checkbox)
         # Z copies (slider/dspinbox)
         # Z spacing (slider/dspinbox)
-        self.x_enabled = False
-        self.x_copies = 0
+        self.x_enabled = True
+        self.x_copies = 3
         self.x_spacing = 1
-        self.y_enabled = False
-        self.y_copies = 0
+        self.y_enabled = True
+        self.y_copies = 3
         self.y_spacing = 1
-        self.z_enabled = False
-        self.z_copies = 0
+        self.z_enabled = True
+        self.z_copies = 3
         self.z_spacing = 1
 
     def make_submenu(self):
@@ -51,7 +51,10 @@ class LinearArray():
     def get_name(self):
         return self.name
 
-    def create_array():
+    def create_array(self, working_meshes):
+        # Create linear array
+        # INPUT: working meshes
+        #
         # Loop based on number
         # If x/y/z checkbox not enabled, loop only once in x/y/z
         #   Loop ranges default to 0
@@ -68,4 +71,18 @@ class LinearArray():
         #           Coords based on xyz spacing*loop index
         #           Duplicate working mesh group
         #           Move to coords
-        pass
+        x_range = self.x_copies if self.x_enabled else 0
+        y_range = self.y_copies if self.y_enabled else 0
+        z_range = self.z_copies if self.z_enabled else 0
+
+        group_name = "TEST_PLACEHOLDER"
+        mesh_group = cmds.group(working_meshes, name=group_name)
+
+        for x in range(x_range):
+            for y in range(y_range):
+                for z in range(z_range):
+                    coords = [self.x_spacing*x,
+                              self.y_spacing*y,
+                              self.z_spacing*z]
+                    new_mesh_group = cmds.duplicate(mesh_group)
+                    new_mesh_group.xform(translation=coords)
