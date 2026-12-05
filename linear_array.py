@@ -36,18 +36,6 @@ class LinearArray():
         submenu_layout = QtWidgets.QVBoxLayout()
 
         # Features here
-        button_row = QtWidgets.QHBoxLayout()
-        self.x_enable_button = QtWidgets.QPushButton("X Enabled")
-        self.x_enable_button.setCheckable(True)
-        button_row.addWidget(self.x_enable_button)
-        self.y_enable_button = QtWidgets.QPushButton("Y Enabled")
-        self.y_enable_button.setCheckable(True)
-        button_row.addWidget(self.y_enable_button)
-        self.z_enable_button = QtWidgets.QPushButton("Z Enabled")
-        self.z_enable_button.setCheckable(True)
-        button_row.addWidget(self.z_enable_button)
-        submenu_layout.addLayout(button_row)
-
         check_row = QtWidgets.QHBoxLayout()
         self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
         check_row.addWidget(self.x_enable_checkbox)
@@ -74,9 +62,9 @@ class LinearArray():
         # INPUT: working mesh list, final group name
         
         # Determine copies on each axis based on enabled checkboxes
-        x_range = self.x_copies if self.x_enabled else 1
-        y_range = self.y_copies if self.y_enabled else 1
-        z_range = self.z_copies if self.z_enabled else 1
+        x_range = self.x_copies if self.x_enable_checkbox.isChecked() else 1
+        y_range = self.y_copies if self.y_enable_checkbox.isChecked() else 1
+        z_range = self.z_copies if self.z_enable_checkbox.isChecked() else 1
 
         # Duplicate working meshes and group into reference group
         # Preserves relative transforms of original meshes
