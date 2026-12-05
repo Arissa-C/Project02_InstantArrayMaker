@@ -20,6 +20,8 @@ class RadialArray():
         submenu_form_layout = QtWidgets.QFormLayout()
 
         # Features here
+        self.test_button = QtWidgets.QButton("Radial Test Button")
+        submenu_form_layout.addWidget(self.test_button)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Radial Array Parameters")
