@@ -20,6 +20,15 @@ class LinearArray():
         # Z enabled (checkbox)
         # Z copies (slider/dspinbox)
         # Z spacing (slider/dspinbox)
+        self.x_enabled = False
+        self.x_copies = 0
+        self.x_spacing = 1
+        self.y_enabled = False
+        self.y_copies = 0
+        self.y_spacing = 1
+        self.z_enabled = False
+        self.z_copies = 0
+        self.z_spacing = 1
 
     def make_submenu(self):
         # Return submenu for display
