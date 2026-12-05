@@ -11,13 +11,15 @@ class LinearArray():
         self.name = "Linear"
 
         # USER-DEFINED PARAMETERS
-        # Total number of copies (slider/dspinbox)
         # X enabled (checkbox)
-        # Spacing X (slider/dspinbox)
+        # X copies (slider/dspinbox)
+        # X spacing (slider/dspinbox)
         # Y enabled (checkbox)
-        # Spacing Y (slider/dspinbox)
+        # Y copies (slider/dspinbox)
+        # Y spacing (slider/dspinbox)
         # Z enabled (checkbox)
-        # Spacing Z (slider/dspinbox)
+        # Z copies (slider/dspinbox)
+        # Z spacing (slider/dspinbox)
 
     def make_submenu(self):
         # Return submenu for display
@@ -39,3 +41,19 @@ class LinearArray():
 
     def get_name(self):
         return self.name
+
+    def create_array():
+        # Loop based on number
+        #   If checkbox not enabled, loop only once in x/y/z
+        #       Ranges default to 0
+        #
+        #   Calculate coordinates
+        #       Coord = [0,0,0]
+        #       For X (loop w/ range), add spacing*index
+        #           For Y (loop w/ range), add spacing*index
+        #               For Z (loop w/ range), add spacing*index
+        #                   Duplicate mesh
+        #                   Move to coords
+        #   
+        #   
+        pass
