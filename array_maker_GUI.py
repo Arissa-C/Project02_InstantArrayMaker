@@ -51,6 +51,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
             self.curve_array,
             self.scatter_array
         ]
+        self.current_array = self.arrays[0]
         self.current_submenu = self.arrays[0].get_submenu()
 
         # Call layout and connections
@@ -85,7 +86,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.main_window.addWidget(self.array_dropdown)
 
         # Addwidget default submenu here (linear array)
-        self.main_window.addWidget(self.current_submenu)
+        self.main_window.addWidget(self.current_array.get_submenu())
 
         self.setLayout(self.main_window)
 
@@ -120,17 +121,16 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create(self):
         # Create mesh in Maya
-        # INPUT: value given by array selector dropdown
         pass
 
     def change_menu(self, index):
         # Change GUI to display correct submenu
         # INPUT: new index of array selector dropdown
-        self.current_submenu.hide()
-        self.main_window.removeWidget(self.current_submenu)
-        self.current_submenu = self.arrays[index].get_submenu()
-        self.main_window.addWidget(self.current_submenu)
-        self.current_submenu.show()
+        self.current_array.get_submenu().hide()
+        self.main_window.removeWidget(self.current_array.get_submenu())
+        self.current_array = self.arrays[index]
+        self.main_window.addWidget(self.current_array.get_submenu())
+        self.current_array.get_submenu().show()
 
 
 # Instantiate GUI and run
