@@ -12,10 +12,10 @@ from scatter_array import ScatterArray
 import maya.OpenMayaUI as omui
 
 
-importlib.reload(LinearArray)
-importlib.reload(RadialArray)
-importlib.reload(CurveArray)
-importlib.reload(ScatterArray)
+importlib.reload(linear_array)
+importlib.reload(radial_array)
+importlib.reload(curve_array)
+importlib.reload(scatter_array)
 
 
 class ArrayMakerGUI(QtWidgets.QDialog):
