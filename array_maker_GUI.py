@@ -117,8 +117,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def reset_values(self):
         # Reset user-defined parameters
-        # INPUT: value given by array selector dropdown
-        pass
+        # (clear mesh list, reset all submenu parameters)
+        self.current_array.reset_to_defaults()
 
     def create(self):
         # Create mesh in Maya
