@@ -76,7 +76,8 @@ class LinearArray():
         z_range = self.z_copies if self.z_enabled else 0
 
         group_name = "TEST_PLACEHOLDER"
-        mesh_group = cmds.group(working_meshes, name=group_name)
+        meshes = cmds.duplicate(working_meshes)
+        mesh_group = cmds.group(meshes, name="initial_group")
 
         for x in range(x_range):
             for y in range(y_range):
@@ -84,5 +85,8 @@ class LinearArray():
                     coords = [self.x_spacing*x,
                               self.y_spacing*y,
                               self.z_spacing*z]
-                    new_mesh_group = cmds.duplicate(mesh_group)
+                    new_mesh_group = cmds.duplicate(mesh_group,
+                                                    name=group_name)
                     new_mesh_group[0].xform(translation=coords)
+
+        cmds.delete(mesh_group)
