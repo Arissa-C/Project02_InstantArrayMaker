@@ -51,45 +51,42 @@ class LinearArray():
     def get_name(self):
         return self.name
 
-    def create_array(self, working_meshes):
+    def create_array(self, working_meshes, final_name):
         # Create linear array
-        # INPUT: working meshes
-        #
-        # Loop based on number
-        # If x/y/z checkbox not enabled, loop only once in x/y/z
-        #   Loop ranges default to 0
-        #   Otherwise, ranges are based on xyz copies
-        #   Use conditional expressions?
-        #   x_range = x_copies if x_enabled else 0
-        #
-        # Group working meshes to preserve relative transformations
-        # This group is the one that will be duplicated
-        #
-        # For X (loop w/ range of copies)
-        #   For Y (loop w/ range of copies)
-        #       For Z (loop w/ range of copies)
-        #           Coords based on xyz spacing*loop index
-        #           Duplicate working mesh group
-        #           Move to coords
+        # INPUT: working mesh list, final group name
+        
+        # Determine copies on each axis based on enabled checkboxes
         x_range = self.x_copies if self.x_enabled else 0
         y_range = self.y_copies if self.y_enabled else 0
         z_range = self.z_copies if self.z_enabled else 0
 
-        group_name = "TEST_PLACEHOLDER"
-        meshes = cmds.duplicate(working_meshes)
-        mesh_group = cmds.group(meshes, name="initial_group")
+        # Duplicate working meshes and group into reference group
+        # Preserves relative transforms of original meshes
+        group_name = "linear_element"
+        ref_meshes = cmds.duplicate(working_meshes)
+        ref_mesh_group = cmds.group(ref_meshes, name="reference_group")
 
+        # Set up list to be grouped later
+        all_mesh_groups = []
+
+        # Actual array loop
         for x in range(x_range):
             for y in range(y_range):
                 for z in range(z_range):
+                    # Create new group
+                    new_mesh_group = cmds.duplicate(ref_mesh_group,
+                                                    name=group_name)
+                    all_mesh_groups.append(new_mesh_group[0])
+
+                    # Move group to proper location in array
+                    cmds.select(new_mesh_group[0], r=True)
                     x_coord, y_coord, z_coord = (self.x_spacing*x,
                                                  self.y_spacing*y,
                                                  self.z_spacing*z)
-                    new_mesh_group = cmds.duplicate(mesh_group,
-                                                    name=group_name)
-                    cmds.select(new_mesh_group[0], r=True)
                     cmds.move(x_coord, y_coord, z_coord, r=True)
 
+        # Cleanup (group all groups, delete reference group)
+        cmds.group(all_mesh_groups, name=final_name)
         cmds.select(clear=True)
-        cmds.select(mesh_group)
+        cmds.select(ref_mesh_group)
         cmds.delete()

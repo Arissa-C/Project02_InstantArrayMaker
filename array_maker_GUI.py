@@ -37,6 +37,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
         # Main attributes
         self.working_meshes = []
+        self.final_name = "New_Array"
         self.setWindowTitle("Array Maker 9000")
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
 
