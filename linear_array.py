@@ -21,6 +21,7 @@ class LinearArray():
 
         # Main attributes
         self.submenu = self.make_submenu()
+        self.reset_to_defaults()
         self.name = "Linear"
 
     def make_submenu(self):
@@ -31,13 +32,10 @@ class LinearArray():
         # Features here
         check_row = QtWidgets.QHBoxLayout()
         self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
-        self.x_enable_checkbox.setCheckState(self.default_x_enabled)
         check_row.addWidget(self.x_enable_checkbox)
         self.y_enable_checkbox = QtWidgets.QCheckBox("Y Enabled")
-        self.y_enable_checkbox.setCheckState(self.default_y_enabled)
         check_row.addWidget(self.y_enable_checkbox)
         self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
-        self.z_enable_checkbox.setCheckState(self.default_z_enabled)
         check_row.addWidget(self.z_enable_checkbox)
         submenu_layout.addLayout(check_row)
         submenu_layout.addSpacing(10)
@@ -46,15 +44,12 @@ class LinearArray():
         copies_row = QtWidgets.QHBoxLayout()
         self.x_copies_input = QtWidgets.QSpinBox()
         self.x_copies_input.setMinimum(1)
-        self.x_copies_input.setValue(self.default_x_copies)
         copies_row.addWidget(self.x_copies_input)
         self.y_copies_input = QtWidgets.QSpinBox()
         self.y_copies_input.setMinimum(1)
-        self.y_copies_input.setValue(self.default_y_copies)
         copies_row.addWidget(self.y_copies_input)
         self.z_copies_input = QtWidgets.QSpinBox()
         self.z_copies_input.setMinimum(1)
-        self.z_copies_input.setValue(self.default_z_copies)
         copies_row.addWidget(self.z_copies_input)
         submenu_layout.addWidget(copies_row_label)
         submenu_layout.addLayout(copies_row)
@@ -113,3 +108,11 @@ class LinearArray():
         cmds.select(clear=True)
         cmds.select(ref_mesh_group)
         cmds.delete()
+
+    def reset_to_defaults(self):
+        self.x_enable_checkbox.setCheckState(self.default_x_enabled)
+        self.y_enable_checkbox.setCheckState(self.default_y_enabled)
+        self.z_enable_checkbox.setCheckState(self.default_z_enabled)
+        self.x_copies_input.setValue(self.default_x_copies)
+        self.y_copies_input.setValue(self.default_y_copies)
+        self.z_copies_input.setValue(self.default_z_copies)
