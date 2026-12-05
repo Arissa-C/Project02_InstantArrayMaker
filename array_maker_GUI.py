@@ -25,10 +25,15 @@ importlib.reload(curve_array)
 importlib.reload(scatter_array)
 
 
+def get_main_maya_window():
+    main_window = omui.MQtUtil.mainWindow()
+    return wrapInstance(int(main_window), QtWidgets.QWidget)
+
+
 class ArrayMakerGUI(QtWidgets.QDialog):
 
     def __init__(self):
-        super().__init__()
+        super().__init__(parent=get_main_maya_window())
 
         # Main attributes
         self.working_meshes = []
