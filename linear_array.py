@@ -47,6 +47,8 @@ class LinearArray():
         # If x/y/z checkbox not enabled, loop only once in x/y/z
         #   Loop ranges default to 0
         #   Otherwise, ranges are based on xyz copies
+        #   Use conditional expressions?
+        #   x_range = x_copies if x_enabled else 0
         #
         # Group working meshes to preserve relative transformations
         # This group is the one that will be duplicated
@@ -57,4 +59,3 @@ class LinearArray():
         #           Coords based on xyz spacing*loop index
         #           Duplicate working mesh group
         #           Move to coords
-        pass
