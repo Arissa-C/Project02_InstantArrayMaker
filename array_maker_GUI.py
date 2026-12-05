@@ -122,7 +122,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create(self):
         # Create mesh in Maya
-        self.current_array.create_array(self.working_meshes)
+        self.current_array.create_array(self.working_meshes, self.final_name)
 
     def change_menu(self, index):
         # Change GUI to display correct submenu

@@ -23,7 +23,7 @@ class LinearArray():
         self.x_enabled = True
         self.x_copies = 3
         self.x_spacing = 3
-        self.y_enabled = True
+        self.y_enabled = False
         self.y_copies = 3
         self.y_spacing = 3
         self.z_enabled = True
