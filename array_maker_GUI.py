@@ -45,14 +45,20 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.radial_array = radial_array.RadialArray()
         self.curve_array = curve_array.CurveArray()
         self.scatter_array = scatter_array.ScatterArray()
-        self.current_array = self.linear_array
-        # Improve method to tie names (dropdown entries)
+        # Must improve method to tie names (dropdown entries)
         # to actual array objects (for method calls)
+        # and submenu objects. Very messy implementation right now
         self.arrays = [
             self.linear_array,
             self.radial_array,
             self.curve_array,
             self.scatter_array
+        ]
+        self.array_submenus = [
+            self.linear_array.get_submenu(),
+            self.radial_array.get_submenu(),
+            self.curve_array.get_submenu(),
+            self.scatter_array.get_submenu()
         ]
         self.array_names = [
             "Linear",
@@ -60,6 +66,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
             "Curve",
             "Scatter"
         ]
+        self.current_submenu = self.array_submenus[0]
 
         # Call layout and connections
         self.create_layout()
@@ -91,7 +98,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.main_window.addWidget(self.array_dropdown)
 
         # Addwidget default submenu here (linear array)
-        self.main_window.addWidget(self.current_array.get_submenu())
+        self.main_window.addWidget(self.current_submenu)
 
         self.setLayout(self.main_window)
 
@@ -132,10 +139,11 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def change_menu(self, index):
         # Change GUI to display correct submenu
         # INPUT: new index of array selector dropdown
-        print(f"Changed to {self.array_names[index]}")
-        self.main_window.removeWidget(self.current_array)
-        self.current_array = self.arrays[index]
-        self.main_window.addWidget(self.current_array)
+        self.current_submenu.hide()
+        self.main_window.removeWidget(self.current_submenu)
+        self.current_submenu = self.array_submenus[index]
+        self.main_window.addWidget(self.current_submenu)
+        self.current_submenu.show()
 
 
 # Instantiate GUI and run
