@@ -22,13 +22,13 @@ class LinearArray():
         # Z spacing (slider/dspinbox)
         self.x_enabled = True
         self.x_copies = 3
-        self.x_spacing = 1
+        self.x_spacing = 3
         self.y_enabled = True
         self.y_copies = 3
-        self.y_spacing = 1
+        self.y_spacing = 3
         self.z_enabled = True
         self.z_copies = 3
-        self.z_spacing = 1
+        self.z_spacing = 3
 
     def make_submenu(self):
         # Return submenu for display
@@ -85,4 +85,4 @@ class LinearArray():
                               self.y_spacing*y,
                               self.z_spacing*z]
                     new_mesh_group = cmds.duplicate(mesh_group)
-                    new_mesh_group.xform(translation=coords)
+                    new_mesh_group[0].xform(translation=coords)
