@@ -44,16 +44,14 @@ class LinearArray():
 
     def create_array():
         # Loop based on number
-        #   If checkbox not enabled, loop only once in x/y/z
-        #       Ranges default to 0
+        # If x/y/z checkbox not enabled, loop only once in x/y/z
+        #   Loop ranges default to 0
+        #   Otherwise, ranges are based on xyz copies
         #
-        #   Calculate coordinates
-        #       Coord = [0,0,0]
-        #       For X (loop w/ range), add spacing*index
-        #           For Y (loop w/ range), add spacing*index
-        #               For Z (loop w/ range), add spacing*index
-        #                   Duplicate mesh
-        #                   Move to coords
-        #   
-        #   
+        # For X (loop w/ range of copies)
+        #   For Y (loop w/ range of copies)
+        #       For Z (loop w/ range of copies)
+        #           Coords based on xyz spacing*loop index
+        #           Duplicate mesh
+        #           Move to coords
         pass
