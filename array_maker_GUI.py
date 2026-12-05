@@ -118,6 +118,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def reset_values(self):
         # Reset user-defined parameters
         # (clear mesh list, reset all submenu parameters)
+        self.working_meshes.clear()
         self.current_array.reset_to_defaults()
 
     def create(self):
