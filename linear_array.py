@@ -82,11 +82,14 @@ class LinearArray():
         for x in range(x_range):
             for y in range(y_range):
                 for z in range(z_range):
-                    coords = [self.x_spacing*x,
-                              self.y_spacing*y,
-                              self.z_spacing*z]
+                    x_coord, y_coord, z_coord = (self.x_spacing*x,
+                                                 self.y_spacing*y,
+                                                 self.z_spacing*z)
                     new_mesh_group = cmds.duplicate(mesh_group,
                                                     name=group_name)
-                    new_mesh_group[0].xform(translation=coords)
+                    cmds.select(new_mesh_group[0], r=True)
+                    cmds.move(x_coord, y_coord, z_coord, r=True)
 
-        cmds.delete(mesh_group)
+        cmds.select(clear=True)
+        cmds.select(mesh_group)
+        cmds.delete()
