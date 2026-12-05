@@ -66,6 +66,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # Button, remove mesh (from working list)
         # Button, reset user-defined parameters
         # Button, create final mesh in Maya scene
+        # CONSIDER Checkbox, center array using original mesh transform
         self.add_btn = QtWidgets.QPushButton("Add Selected Mesh")
         self.remove_btn = QtWidgets.QPushButton("Remove Selected Mesh")
         self.reset_btn = QtWidgets.QPushButton("Reset")

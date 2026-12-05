@@ -59,3 +59,4 @@ class LinearArray():
         #           Coords based on xyz spacing*loop index
         #           Duplicate working mesh group
         #           Move to coords
+        pass
