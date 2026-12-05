@@ -23,25 +23,43 @@ class LinearArray():
         self.x_enabled = True
         self.x_copies = 3
         self.x_spacing = 3
-        self.y_enabled = False
+        self.y_enabled = True
         self.y_copies = 3
         self.y_spacing = 3
-        self.z_enabled = True
+        self.z_enabled = False
         self.z_copies = 3
         self.z_spacing = 3
 
     def make_submenu(self):
         # Return submenu for display
         # Called by main GUI
-        submenu_form_layout = QtWidgets.QFormLayout()
+        submenu_layout = QtWidgets.QVBoxLayout()
 
         # Features here
-        self.test_button = QtWidgets.QPushButton("Linear Test Button")
-        submenu_form_layout.addWidget(self.test_button)
+        button_row = QtWidgets.QHBoxLayout()
+        self.x_enable_button = QtWidgets.QPushButton("X Enabled")
+        self.x_enable_button.setCheckable(True)
+        button_row.addWidget(self.x_enable_button)
+        self.y_enable_button = QtWidgets.QPushButton("Y Enabled")
+        self.y_enable_button.setCheckable(True)
+        button_row.addWidget(self.y_enable_button)
+        self.z_enable_button = QtWidgets.QPushButton("Z Enabled")
+        self.z_enable_button.setCheckable(True)
+        button_row.addWidget(self.z_enable_button)
+        submenu_layout.addLayout(button_row)
+
+        check_row = QtWidgets.QHBoxLayout()
+        self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
+        check_row.addWidget(self.x_enable_checkbox)
+        self.y_enable_checkbox = QtWidgets.QCheckBox("Y Enabled")
+        check_row.addWidget(self.y_enable_checkbox)
+        self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
+        check_row.addWidget(self.z_enable_checkbox)
+        submenu_layout.addLayout(check_row)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
-        submenu_group_box.setLayout(submenu_form_layout)
+        submenu_group_box.setLayout(submenu_layout)
 
         return submenu_group_box
 
@@ -56,9 +74,9 @@ class LinearArray():
         # INPUT: working mesh list, final group name
         
         # Determine copies on each axis based on enabled checkboxes
-        x_range = self.x_copies if self.x_enabled else 0
-        y_range = self.y_copies if self.y_enabled else 0
-        z_range = self.z_copies if self.z_enabled else 0
+        x_range = self.x_copies if self.x_enabled else 1
+        y_range = self.y_copies if self.y_enabled else 1
+        z_range = self.z_copies if self.z_enabled else 1
 
         # Duplicate working meshes and group into reference group
         # Preserves relative transforms of original meshes
