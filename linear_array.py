@@ -7,19 +7,8 @@ class LinearArray():
 
     def __init__(self):
         super().__init__()
-        self.submenu = self.make_submenu()
-        self.name = "Linear"
 
-        # USER-DEFINED PARAMETERS
-        # X enabled (checkbox)
-        # X copies (slider/dspinbox)
-        # X spacing (slider/dspinbox)
-        # Y enabled (checkbox)
-        # Y copies (slider/dspinbox)
-        # Y spacing (slider/dspinbox)
-        # Z enabled (checkbox)
-        # Z copies (slider/dspinbox)
-        # Z spacing (slider/dspinbox)
+        # Parameter defaults
         self.x_enabled = True
         self.x_copies = 3
         self.x_spacing = 3
@@ -29,6 +18,10 @@ class LinearArray():
         self.z_enabled = True
         self.z_copies = 3
         self.z_spacing = 3
+
+        # Main attributes
+        self.submenu = self.make_submenu()
+        self.name = "Linear"
 
     def make_submenu(self):
         # Return submenu for display
