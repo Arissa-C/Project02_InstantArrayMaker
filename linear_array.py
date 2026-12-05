@@ -48,10 +48,13 @@ class LinearArray():
         #   Loop ranges default to 0
         #   Otherwise, ranges are based on xyz copies
         #
+        # Group working meshes to preserve relative transformations
+        # This group is the one that will be duplicated
+        #
         # For X (loop w/ range of copies)
         #   For Y (loop w/ range of copies)
         #       For Z (loop w/ range of copies)
         #           Coords based on xyz spacing*loop index
-        #           Duplicate mesh
+        #           Duplicate working mesh group
         #           Move to coords
         pass
