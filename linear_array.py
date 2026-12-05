@@ -9,15 +9,15 @@ class LinearArray():
         super().__init__()
 
         # Parameter defaults
-        self.x_enabled = True
-        self.x_copies = 3
-        self.x_spacing = 3
-        self.y_enabled = True
-        self.y_copies = 3
-        self.y_spacing = 3
-        self.z_enabled = True
-        self.z_copies = 3
-        self.z_spacing = 3
+        self.default_x_enabled = QtCore.Qt.CheckState.Checked
+        self.default_x_copies = 3
+        self.default_x_spacing = 3
+        self.default_y_enabled = QtCore.Qt.CheckState.Checked
+        self.default_y_copies = 3
+        self.default_y_spacing = 3
+        self.default_z_enabled = QtCore.Qt.CheckState.Checked
+        self.default_z_copies = 3
+        self.default_z_spacing = 3
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -31,13 +31,13 @@ class LinearArray():
         # Features here
         check_row = QtWidgets.QHBoxLayout()
         self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
-        self.x_enable_checkbox.setCheckState(self.x_enabled)
+        self.x_enable_checkbox.setCheckState(self.default_x_enabled)
         check_row.addWidget(self.x_enable_checkbox)
         self.y_enable_checkbox = QtWidgets.QCheckBox("Y Enabled")
-        self.y_enable_checkbox.setCheckState(self.y_enabled)
+        self.y_enable_checkbox.setCheckState(self.default_y_enabled)
         check_row.addWidget(self.y_enable_checkbox)
         self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
-        self.z_enable_checkbox.setCheckState(self.z_enabled)
+        self.z_enable_checkbox.setCheckState(self.default_z_enabled)
         check_row.addWidget(self.z_enable_checkbox)
         submenu_layout.addLayout(check_row)
         submenu_layout.addSpacing(10)
@@ -46,15 +46,15 @@ class LinearArray():
         copies_row = QtWidgets.QHBoxLayout()
         self.x_copies_input = QtWidgets.QSpinBox()
         self.x_copies_input.setMinimum(1)
-        self.x_copies_input.setValue(3)
+        self.x_copies_input.setValue(self.default_x_copies)
         copies_row.addWidget(self.x_copies_input)
         self.y_copies_input = QtWidgets.QSpinBox()
         self.y_copies_input.setMinimum(1)
-        self.y_copies_input.setValue(3)
+        self.y_copies_input.setValue(self.default_y_copies)
         copies_row.addWidget(self.y_copies_input)
         self.z_copies_input = QtWidgets.QSpinBox()
         self.z_copies_input.setMinimum(1)
-        self.z_copies_input.setValue(3)
+        self.z_copies_input.setValue(self.default_z_copies)
         copies_row.addWidget(self.z_copies_input)
         submenu_layout.addWidget(copies_row_label)
         submenu_layout.addLayout(copies_row)
@@ -103,9 +103,9 @@ class LinearArray():
 
                     # Move group to proper location in array
                     cmds.select(new_mesh_group[0], r=True)
-                    x_coord, y_coord, z_coord = (self.x_spacing*x,
-                                                 self.y_spacing*y,
-                                                 self.z_spacing*z)
+                    x_coord, y_coord, z_coord = (self.default_x_spacing*x,
+                                                 self.default_y_spacing*y,
+                                                 self.default_z_spacing*z)
                     cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
