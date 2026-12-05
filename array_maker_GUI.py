@@ -3,11 +3,18 @@ import importlib
 from PySide2 import QtWidgets, QtCore
 import maya.cmds as cmds
 
+import linear_array
+import radial_array
+import curve_array
+import scatter_array
+
 from shiboken2 import wrapInstance
+'''
 from linear_array import LinearArray
 from radial_array import RadialArray
 from curve_array import CurveArray
 from scatter_array import ScatterArray
+'''
 
 import maya.OpenMayaUI as omui
 
@@ -29,10 +36,10 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
 
         # Create submenus and generators
-        self.linear_array = LinearArray()
-        self.radial_array = RadialArray()
-        self.curve_array = CurveArray()
-        self.scatter_array = ScatterArray()
+        self.linear_array = linear_array.LinearArray()
+        self.radial_array = radial_array.RadialArray()
+        self.curve_array = curve_array.CurveArray()
+        self.scatter_array = scatter_array.ScatterArray()
         self.current_array = self.linear_array
         # Improve method to tie names (dropdown entries)
         # to actual array objects (for method calls)
