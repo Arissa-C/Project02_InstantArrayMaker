@@ -152,9 +152,6 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         if self.working_meshes:
             self.current_array.create_array(self.working_meshes,
                                             self.final_name)
-            print("Create succeed")
-        else:
-            print("Create failed")
 
     def change_menu(self, index):
         # Change GUI to display correct submenu
