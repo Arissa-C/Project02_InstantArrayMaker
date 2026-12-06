@@ -8,8 +8,7 @@ class ScatterArray():
 
     def __init__(self):
         super().__init__()
-        self.submenu = self.make_submenu()
-        self.name = "Scatter"
+
         # USER-DEFINED PARAMETERS
         # Total number of copies (slider/dspinbox)
         # Seed (QTextEdit)
@@ -18,6 +17,11 @@ class ScatterArray():
         # Conform to surface (checkbox)
         # Select surface (button)
         #   Sets current selected surface as surface to conform to
+
+        # Main attributes
+        self.submenu = self.make_submenu()
+        self.reset_to_defaults()
+        self.name = "Scatter"
 
     def make_submenu(self):
         # Return submenu for display
@@ -37,3 +41,11 @@ class ScatterArray():
 
     def get_name(self):
         return self.name
+
+    def create_array(self, working_meshes, final_name):
+        # Create radial array
+        # INPUT: working mesh list, final group name
+        pass
+
+    def reset_to_defaults(self):
+        pass
