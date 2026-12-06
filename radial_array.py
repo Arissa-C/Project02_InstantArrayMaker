@@ -10,7 +10,7 @@ class RadialArray():
         super().__init__()
 
         # Parameter defaults
-        self.default_rotation_enabled = QtCore.Qt.CheckState.Checked
+        self.default_rotation_enabled = QtCore.Qt.CheckState.Unchecked
         self.default_copies = 5
         self.default_radius = 3.0
 
@@ -26,7 +26,7 @@ class RadialArray():
 
         # Features here
         self.rotation_checkbox = QtWidgets.QCheckBox()
-        self.rotation_label = QtWidgets.QLabel("Rotate mesh along circle")
+        self.rotation_label = QtWidgets.QLabel("Preserve absolute rotation")
         submenu_layout.addRow(self.rotation_label, self.rotation_checkbox)
 
         self.copies_input = QtWidgets.QSpinBox()
@@ -77,12 +77,15 @@ class RadialArray():
 
             # Move group to proper location in array
             cmds.select(new_mesh_group[0], r=True)
+            current_angle = angle*element_index
             x_coord, y_coord, z_coord =\
-                (radius * math.cos(math.radians(angle*element_index)),
+                (radius * math.cos(math.radians(current_angle)),
                  0,
-                 radius * math.sin(math.radians(angle*element_index)))
+                 radius * math.sin(math.radians(current_angle)))
 
             cmds.move(x_coord, y_coord, z_coord, r=True)
+            if not self.rotation_checkbox.isChecked():
+                cmds.rotate(0, -current_angle, 0)
 
         # Cleanup (group all groups, delete reference group)
         cmds.group(all_mesh_groups, name=final_name)
