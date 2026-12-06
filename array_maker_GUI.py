@@ -69,19 +69,19 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # CONSIDER Checkbox, center array using original mesh transform
         self.add_btn = QtWidgets.QPushButton("Add Selected Mesh")
         self.remove_btn = QtWidgets.QPushButton("Remove Selected Mesh")
+        self.reset_btn = QtWidgets.QPushButton("Reset all parameters")
+        self.create_btn = QtWidgets.QPushButton("Create array")
+
         self.mesh_buttons = QtWidgets.QVBoxLayout()
         self.mesh_buttons.addWidget(self.add_btn)
         self.mesh_buttons.addWidget(self.remove_btn)
+        self.mesh_buttons.addWidget(self.reset_btn)
+        self.mesh_buttons.addWidget(self.create_btn)
         self.mesh_section = QtWidgets.QHBoxLayout()
         self.mesh_list_display = QtWidgets.QLabel(self.empty_mesh_list_text)
         self.mesh_section.addLayout(self.mesh_buttons)
         self.mesh_section.addWidget(self.mesh_list_display)
         self.main_window.addLayout(self.mesh_section)
-
-        self.reset_btn = QtWidgets.QPushButton("Reset all parameters")
-        self.create_btn = QtWidgets.QPushButton("Create array")
-        self.main_window.addWidget(self.reset_btn)
-        self.main_window.addWidget(self.create_btn)
 
         # Dropdown menu, select array type
         #   Default to linear array
@@ -129,9 +129,9 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         if not self.working_meshes:
             self.mesh_list_display.setText(self.empty_mesh_list_text)
         else:
-            display_string = ""
+            display_string = "Selected Meshes:"
             for mesh in self.working_meshes:
-                display_string += str(mesh) + "\n"
+                display_string += "\n" + str(mesh)
             self.mesh_list_display.setText(display_string)
 
     def reset_values(self):
@@ -142,7 +142,9 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create(self):
         # Create mesh in Maya
-        self.current_array.create_array(self.working_meshes, self.final_name)
+        if self.working_meshes:
+            self.current_array.create_array(self.working_meshes,
+                                            self.final_name)
 
     def change_menu(self, index):
         # Change GUI to display correct submenu
