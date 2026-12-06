@@ -80,14 +80,11 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
         self.reset_btn = QtWidgets.QPushButton("Reset all parameters")
         self.create_btn = QtWidgets.QPushButton("Create array")
-        # self.main_window.addWidget(self.add_btn)
-        # self.main_window.addWidget(self.remove_btn)
         self.main_window.addWidget(self.reset_btn)
         self.main_window.addWidget(self.create_btn)
 
         # Dropdown menu, select array type
         #   Default to linear array
-        #   Add correct array submenu to GUI (Call change_menu?)
         self.array_dropdown = QtWidgets.QComboBox()
         self.array_dropdown.addItems(
             [array.get_name() for array in self.arrays])
@@ -108,19 +105,34 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def add_mesh(self):
         # Add selected meshes to working list
-        # Grab selected mesh via helper method
+        # Call update mesh list display
         meshes = cmds.ls(sl=True)
         for mesh in meshes:
             if mesh not in self.working_meshes:
                 self.working_meshes.append(mesh)
+        self.update_mesh_list_display()
 
     def remove_mesh(self):
         # Remove selected meshes from working list
         # Grab selected mesh via helper method
+        # Call update mesh list display
         meshes = cmds.ls(sl=True)
         for mesh in meshes:
             if mesh in self.working_meshes:
                 self.working_meshes.remove(mesh)
+        self.update_mesh_list_display()
+
+    def update_mesh_list_display(self):
+        # When called, update display to reflect contents of working_meshes
+        # If empty, display default no-selection warning text
+        # If elements in list, display those
+        if not self.working_meshes:
+            self.mesh_list_display.setText(self.empty_mesh_list_text)
+        else:
+            display_string = ""
+            for mesh in self.working_meshes:
+                display_string += str(mesh) + "\n"
+            self.mesh_list_display.setText(display_string)
 
     def reset_values(self):
         # Reset user-defined parameters
