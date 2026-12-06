@@ -7,14 +7,17 @@ class RadialArray():
 
     def __init__(self):
         super().__init__()
-        self.submenu = self.make_submenu()
-        self.name = "Radial"
+        
         # USER-DEFINED PARAMETERS
-        # Total number of copies (slider/dspinbox)
-        # Type (dropdown)
+        # Type (dropdown? radio buttons?)
         #   Circle
         #   Sphere
+        # Number of copies (spinbox)
         # Distance from center (slider/dspinbox)
+
+        # Main attributes
+        self.submenu = self.make_submenu()
+        self.name = "Radial"
 
     def make_submenu(self):
         # Return submenu for display
@@ -36,3 +39,11 @@ class RadialArray():
 
     def get_name(self):
         return self.name
+
+    def create_array(self, working_meshes, final_name):
+        # Create radial array
+        # INPUT: working mesh list, final group name
+        pass
+
+    def reset_to_defaults(self):
+        pass
