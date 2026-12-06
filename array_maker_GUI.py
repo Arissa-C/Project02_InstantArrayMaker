@@ -133,9 +133,9 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         if not self.working_meshes:
             self.mesh_list_display.setText(self.empty_mesh_list_text)
         else:
-            display_string = "Selected Meshes:"
+            display_string = ""
             for mesh in self.working_meshes:
-                display_string += "\n" + str(mesh)
+                display_string += str(mesh) + "\n"
             self.mesh_list_display.setText(display_string)
 
     def reset_values(self):
@@ -143,6 +143,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # (clear mesh list, reset all submenu parameters)
         self.working_meshes.clear()
         self.current_array.reset_to_defaults()
+        self.update_mesh_list_display()
 
     def create(self):
         # Create mesh in Maya
