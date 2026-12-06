@@ -11,8 +11,8 @@ class RadialArray():
 
         # Parameter defaults
         self.default_rotation_enabled = QtCore.Qt.CheckState.Unchecked
-        self.default_copies = 5
-        self.default_radius = 3.0
+        self.default_copies = 8
+        self.default_radius = 4.0
 
         # Main attributes
         self.submenu = self.make_submenu()
