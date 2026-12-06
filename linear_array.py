@@ -30,13 +30,15 @@ class LinearArray():
         submenu_layout = QtWidgets.QVBoxLayout()
 
         # Features here
+        check_row_label = QtWidgets.QLabel("Axes enabled")
         check_row = QtWidgets.QHBoxLayout()
-        self.x_enable_checkbox = QtWidgets.QCheckBox("X Enabled")
+        self.x_enable_checkbox = QtWidgets.QCheckBox("X axis")
         check_row.addWidget(self.x_enable_checkbox)
-        self.y_enable_checkbox = QtWidgets.QCheckBox("Y Enabled")
+        self.y_enable_checkbox = QtWidgets.QCheckBox("Y axis")
         check_row.addWidget(self.y_enable_checkbox)
-        self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
+        self.z_enable_checkbox = QtWidgets.QCheckBox("Z axis")
         check_row.addWidget(self.z_enable_checkbox)
+        submenu_layout.addWidget(check_row_label)
         submenu_layout.addLayout(check_row)
 
         submenu_layout.addSpacing(10)

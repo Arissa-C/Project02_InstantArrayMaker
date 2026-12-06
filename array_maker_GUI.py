@@ -35,8 +35,10 @@ class ArrayMakerGUI(QtWidgets.QDialog):
     def __init__(self):
         super().__init__(parent=get_main_maya_window())
 
-        # Main attributes
+        # Main and default attributes
         self.working_meshes = []
+        self.empty_mesh_list_text = "No selected meshes\n" \
+                                    "Functions will not work"
         self.final_name = "New_Array"
         self.setWindowTitle("Array Maker 9000")
         self.setWindowFlag(QtCore.Qt.WindowType.Tool)
@@ -64,17 +66,22 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.main_window = QtWidgets.QVBoxLayout()
 
         # MAIN MENU FEATURES
-        # Button, add mesh (to working list)
-        # Button, remove mesh (from working list)
-        # Button, reset user-defined parameters
-        # Button, create final mesh in Maya scene
         # CONSIDER Checkbox, center array using original mesh transform
         self.add_btn = QtWidgets.QPushButton("Add Selected Mesh")
         self.remove_btn = QtWidgets.QPushButton("Remove Selected Mesh")
-        self.reset_btn = QtWidgets.QPushButton("Reset")
-        self.create_btn = QtWidgets.QPushButton("Create")
-        self.main_window.addWidget(self.add_btn)
-        self.main_window.addWidget(self.remove_btn)
+        self.mesh_buttons = QtWidgets.QVBoxLayout()
+        self.mesh_buttons.addWidget(self.add_btn)
+        self.mesh_buttons.addWidget(self.remove_btn)
+        self.mesh_section = QtWidgets.QHBoxLayout()
+        self.mesh_list_display = QtWidgets.QLabel(self.empty_mesh_list_text)
+        self.mesh_section.addLayout(self.mesh_buttons)
+        self.mesh_section.addWidget(self.mesh_list_display)
+        self.main_window.addLayout(self.mesh_section)
+
+        self.reset_btn = QtWidgets.QPushButton("Reset all parameters")
+        self.create_btn = QtWidgets.QPushButton("Create array")
+        # self.main_window.addWidget(self.add_btn)
+        # self.main_window.addWidget(self.remove_btn)
         self.main_window.addWidget(self.reset_btn)
         self.main_window.addWidget(self.create_btn)
 
