@@ -91,5 +91,6 @@ class RadialArray():
         cmds.delete()
 
     def reset_to_defaults(self):
+        self.rotation_checkbox.setCheckState(self.default_rotation_enabled)
         self.copies_input.setValue(self.default_copies)
         self.radius_input.setValue(self.default_radius)
