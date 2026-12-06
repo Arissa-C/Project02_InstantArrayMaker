@@ -63,10 +63,11 @@ class RadialArray():
         all_mesh_groups = []
 
         # Actual array loop
+        copies = self.copies_input.value()
         radius = self.radius_input.value()
-        angle = 360/self.copies_input.value()
+        angle = 360/copies
 
-        for element_index in range(radius):
+        for element_index in range(copies):
             # Create new group
             new_mesh_group = cmds.duplicate(ref_mesh_group,
                                             name=group_name)
@@ -75,9 +76,10 @@ class RadialArray():
             # Move group to proper location in array
             cmds.select(new_mesh_group[0], r=True)
             x_coord, y_coord, z_coord =\
-                (radius * math.cos(angle*element_index),
+                (radius * math.cos(math.radians(angle*element_index)),
                  0,
-                 radius * math.sin(angle*element_index))
+                 radius * math.sin(math.radians(angle*element_index)))
+
             cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
