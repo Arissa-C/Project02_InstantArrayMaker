@@ -77,12 +77,14 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.mesh_buttons.addWidget(self.remove_btn)
         self.mesh_buttons.addWidget(self.reset_btn)
         self.mesh_buttons.addWidget(self.create_btn)
-        self.mesh_section = QtWidgets.QHBoxLayout()
-        self.mesh_list_display = QtWidgets.QLabel(self.empty_mesh_list_text)
-        self.mesh_list_outline = QtWidgets.QGroupBox("Selected Meshes:")
+
+        self.mesh_list_text = QtWidgets.QLabel(self.empty_mesh_list_text)
         self.mesh_list_layout = QtWidgets.QVBoxLayout()
-        self.mesh_list_layout.addWidget(self.mesh_list_display)
+        self.mesh_list_layout.addWidget(self.mesh_list_text)
+        self.mesh_list_outline = QtWidgets.QGroupBox("Selected Meshes:")
         self.mesh_list_outline.setLayout(self.mesh_list_layout)
+
+        self.mesh_section = QtWidgets.QHBoxLayout()
         self.mesh_section.addLayout(self.mesh_buttons)
         self.mesh_section.addWidget(self.mesh_list_outline)
         self.main_window.addLayout(self.mesh_section)
@@ -131,12 +133,12 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # If empty, display default no-selection warning text
         # If elements in list, display those
         if not self.working_meshes:
-            self.mesh_list_display.setText(self.empty_mesh_list_text)
+            self.mesh_list_text.setText(self.empty_mesh_list_text)
         else:
             display_string = ""
             for mesh in self.working_meshes:
                 display_string += str(mesh) + "\n"
-            self.mesh_list_display.setText(display_string)
+            self.mesh_list_text.setText(display_string)
 
     def reset_values(self):
         # Reset user-defined parameters
