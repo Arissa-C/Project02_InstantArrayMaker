@@ -54,4 +54,5 @@ class RadialArray():
         pass
 
     def reset_to_defaults(self):
-        pass
+        self.copies_input.setValue(self.default_copies)
+        self.radius_input.setValue(self.default_radius)
