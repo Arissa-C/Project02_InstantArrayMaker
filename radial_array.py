@@ -17,6 +17,7 @@ class RadialArray():
 
         # Main attributes
         self.submenu = self.make_submenu()
+        self.reset_to_defaults()
         self.name = "Radial"
 
     def make_submenu(self):
