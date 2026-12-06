@@ -38,8 +38,8 @@ class LinearArray():
         self.z_enable_checkbox = QtWidgets.QCheckBox("Z Enabled")
         check_row.addWidget(self.z_enable_checkbox)
         submenu_layout.addLayout(check_row)
-        submenu_layout.addSpacing(10)
 
+        submenu_layout.addSpacing(10)
         copies_row_label = QtWidgets.QLabel("Copies per axis")
         copies_row = QtWidgets.QHBoxLayout()
         self.x_copies_input = QtWidgets.QSpinBox()
@@ -53,6 +53,21 @@ class LinearArray():
         copies_row.addWidget(self.z_copies_input)
         submenu_layout.addWidget(copies_row_label)
         submenu_layout.addLayout(copies_row)
+
+        submenu_layout.addSpacing(10)
+        spacing_row_label = QtWidgets.QLabel("Spacing per axis")
+        spacing_row = QtWidgets.QHBoxLayout()
+        self.x_spacing_input = QtWidgets.QSpinBox()
+        self.x_spacing_input.setMinimum(1)
+        spacing_row.addWidget(self.x_spacing_input)
+        self.y_spacing_input = QtWidgets.QSpinBox()
+        self.y_spacing_input.setMinimum(1)
+        spacing_row.addWidget(self.y_spacing_input)
+        self.z_spacing_input = QtWidgets.QSpinBox()
+        self.z_spacing_input.setMinimum(1)
+        spacing_row.addWidget(self.z_spacing_input)
+        submenu_layout.addWidget(spacing_row_label)
+        submenu_layout.addLayout(spacing_row)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
@@ -98,9 +113,10 @@ class LinearArray():
 
                     # Move group to proper location in array
                     cmds.select(new_mesh_group[0], r=True)
-                    x_coord, y_coord, z_coord = (self.default_x_spacing*x,
-                                                 self.default_y_spacing*y,
-                                                 self.default_z_spacing*z)
+                    x_coord, y_coord, z_coord =\
+                        (self.x_spacing_input.value()*x,
+                         self.y_spacing_input.value()*y,
+                         self.z_spacing_input.value()*z)
                     cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
@@ -116,3 +132,6 @@ class LinearArray():
         self.x_copies_input.setValue(self.default_x_copies)
         self.y_copies_input.setValue(self.default_y_copies)
         self.z_copies_input.setValue(self.default_z_copies)
+        self.x_spacing_input.setValue(self.default_x_spacing)
+        self.y_spacing_input.setValue(self.default_y_spacing)
+        self.z_spacing_input.setValue(self.default_z_spacing)
