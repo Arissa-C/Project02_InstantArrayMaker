@@ -79,8 +79,12 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.mesh_buttons.addWidget(self.create_btn)
         self.mesh_section = QtWidgets.QHBoxLayout()
         self.mesh_list_display = QtWidgets.QLabel(self.empty_mesh_list_text)
+        self.mesh_list_outline = QtWidgets.QGroupBox("Selected Meshes:")
+        self.mesh_list_layout = QtWidgets.QVBoxLayout()
+        self.mesh_list_layout.addWidget(self.mesh_list_display)
+        self.mesh_list_outline.setLayout(self.mesh_list_layout)
         self.mesh_section.addLayout(self.mesh_buttons)
-        self.mesh_section.addWidget(self.mesh_list_display)
+        self.mesh_section.addWidget(self.mesh_list_outline)
         self.main_window.addLayout(self.mesh_section)
 
         # Dropdown menu, select array type
@@ -145,6 +149,9 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         if self.working_meshes:
             self.current_array.create_array(self.working_meshes,
                                             self.final_name)
+            print("Create succeed")
+        else:
+            print("Create failed")
 
     def change_menu(self, index):
         # Change GUI to display correct submenu
