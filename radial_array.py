@@ -9,10 +9,8 @@ class RadialArray():
     def __init__(self):
         super().__init__()
 
-        # USER-DEFINED PARAMETERS
-        # Number of copies (spinbox)
-        # Distance from center (slider/dspinbox)
         # Parameter defaults
+        self.default_rotation_enabled = QtCore.Qt.CheckState.Checked
         self.default_copies = 5
         self.default_radius = 3.0
 
@@ -27,6 +25,10 @@ class RadialArray():
         submenu_layout = QtWidgets.QFormLayout()
 
         # Features here
+        self.rotation_checkbox = QtWidgets.QCheckBox()
+        self.rotation_label = QtWidgets.QLabel("Rotate mesh along circle")
+        submenu_layout.addRow(self.rotation_label, self.rotation_checkbox)
+
         self.copies_input = QtWidgets.QSpinBox()
         self.copies_input.setMinimum(1)
         self.copies_label = QtWidgets.QLabel("Copies around circle")
