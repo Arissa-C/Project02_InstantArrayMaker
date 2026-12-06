@@ -1,4 +1,5 @@
 import maya.cmds as cmds
+import math
 
 from PySide2 import QtWidgets, QtCore
 
@@ -51,15 +52,39 @@ class RadialArray():
     def create_array(self, working_meshes, final_name):
         # Create radial array
         # INPUT: working mesh list, final group name
-        
-        # Use same duplicate method from linear_array
+
+        # Duplicate working meshes and group into reference group
+        # Preserves relative transforms of original meshes
+        group_name = "radial_element"
+        ref_meshes = cmds.duplicate(working_meshes)
+        ref_mesh_group = cmds.group(ref_meshes, name="reference_group")
 
         # Set up list to be grouped later
+        all_mesh_groups = []
 
         # Actual array loop
+        radius = self.radius_input.value()
+        angle = 360/self.copies_input.value()
 
-        # Cleanup
-        pass
+        for element_index in range(radius):
+            # Create new group
+            new_mesh_group = cmds.duplicate(ref_mesh_group,
+                                            name=group_name)
+            all_mesh_groups.append(new_mesh_group[0])
+
+            # Move group to proper location in array
+            cmds.select(new_mesh_group[0], r=True)
+            x_coord, y_coord, z_coord =\
+                (radius * math.cos(angle*element_index),
+                 0,
+                 radius * math.sin(angle*element_index))
+            cmds.move(x_coord, y_coord, z_coord, r=True)
+
+        # Cleanup (group all groups, delete reference group)
+        cmds.group(all_mesh_groups, name=final_name)
+        cmds.select(clear=True)
+        cmds.select(ref_mesh_group)
+        cmds.delete()
 
     def reset_to_defaults(self):
         self.copies_input.setValue(self.default_copies)
