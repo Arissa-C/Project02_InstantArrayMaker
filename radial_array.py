@@ -51,6 +51,14 @@ class RadialArray():
     def create_array(self, working_meshes, final_name):
         # Create radial array
         # INPUT: working mesh list, final group name
+        
+        # Use same duplicate method from linear_array
+
+        # Set up list to be grouped later
+
+        # Actual array loop
+
+        # Cleanup
         pass
 
     def reset_to_defaults(self):
