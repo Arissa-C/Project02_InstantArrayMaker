@@ -97,8 +97,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         self.name_input.setPlaceholderText(
             "Cannot be blank or begin with digit")
 
-        # self.name_validator = Pottery_Name_Validator()
-        # self.name_input.setValidator(self.name_validator)
+        self.name_validator = name_validator.Name_Validator()
+        self.name_input.setValidator(self.name_validator)
 
         self.name_input_label = QtWidgets.QLabel(self.default_name_input_label)
         self.name_input_layout.addRow(self.name_input_label, self.name_input)
