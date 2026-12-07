@@ -24,11 +24,11 @@ class ScatterArray():
         # Default parameters
         self.default_copies = 10
         self.default_x_enabled = QtCore.Qt.CheckState.Checked
-        self.default_x_width = 20.0
+        self.default_x_width = 10.0
         self.default_y_enabled = QtCore.Qt.CheckState.Checked
-        self.default_y_width = 20.0
+        self.default_y_width = 10.0
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
-        self.default_z_width = 20.0
+        self.default_z_width = 10.0
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -104,8 +104,8 @@ class ScatterArray():
         # Actual array loop
         copies = self.copies_input.value()
         x_enabled = self.x_enable_checkbox.isChecked()
-        y_enabled = self.x_enable_checkbox.isChecked()
-        z_enabled = self.x_enable_checkbox.isChecked()
+        y_enabled = self.y_enable_checkbox.isChecked()
+        z_enabled = self.z_enable_checkbox.isChecked()
         x_width = self.x_width_input.value()
         y_width = self.y_width_input.value()
         z_width = self.z_width_input.value()
