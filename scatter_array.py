@@ -11,9 +11,7 @@ class ScatterArray():
         super().__init__()
 
         # USER-DEFINED PARAMETERS
-        # Total number of copies (slider/dspinbox)
-        # X distribution width (slider/dspinbox)
-        # Y distribution width (slider/dspinbox)
+        # Low-priority features that may be left out in final for practicality
         # Conform to surface (checkbox)
         #   Conform to surface x values
         #   Conform to surface y values
@@ -44,7 +42,7 @@ class ScatterArray():
         copies_row_label = QtWidgets.QLabel("Copies")
         copies_row = QtWidgets.QHBoxLayout()
         self.copies_input = QtWidgets.QSpinBox()
-        self.copies_input.setMinimum(1)
+        self.copies_input.setRange(1, 1000)
         copies_row.addWidget(copies_row_label)
         copies_row.addWidget(self.copies_input)
         submenu_layout.addLayout(copies_row)
@@ -65,13 +63,13 @@ class ScatterArray():
         width_row_label = QtWidgets.QLabel("Scatter width per axis")
         width_row = QtWidgets.QHBoxLayout()
         self.x_width_input = QtWidgets.QDoubleSpinBox()
-        self.x_width_input.setMinimum(0.1)
+        self.x_width_input.setRange(0.1, 1000.0)
         width_row.addWidget(self.x_width_input)
         self.y_width_input = QtWidgets.QDoubleSpinBox()
-        self.y_width_input.setMinimum(0.1)
+        self.y_width_input.setRange(0.1, 1000.0)
         width_row.addWidget(self.y_width_input)
         self.z_width_input = QtWidgets.QDoubleSpinBox()
-        self.z_width_input.setMinimum(0.1)
+        self.z_width_input.setRange(0.1, 1000.0)
         width_row.addWidget(self.z_width_input)
         submenu_layout.addWidget(width_row_label)
         submenu_layout.addLayout(width_row)
@@ -118,9 +116,9 @@ class ScatterArray():
 
             # Move group to proper location in array
             cmds.select(new_mesh_group[0], r=True)
-            x_coord = random.random()*x_width if x_enabled else 0
-            y_coord = random.random()*y_width if y_enabled else 0
-            z_coord = random.random()*z_width if z_enabled else 0
+            x_coord = (random.random()-0.5)*x_width if x_enabled else 0
+            y_coord = (random.random()-0.5)*y_width if y_enabled else 0
+            z_coord = (random.random()-0.5)*z_width if z_enabled else 0
             cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
