@@ -39,7 +39,7 @@ class ScatterArray():
     def make_submenu(self):
         # Return submenu for display
         # Called by main GUI
-        submenu_layout = QtWidgets.QFormLayout()
+        submenu_layout = QtWidgets.QVBoxLayout()
 
         # Features here
         check_row_label = QtWidgets.QLabel("Axes enabled")
