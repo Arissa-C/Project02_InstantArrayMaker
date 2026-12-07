@@ -9,10 +9,10 @@ class CurveArray():
         super().__init__()
 
         # Default parameters
-        self.default_copies = 5
-        self.default_spacing = 0.1
+        self.default_copies = 15
+        self.default_spacing = 0.2
         self.default_a = 0
-        self.default_b = 0
+        self.default_b = -2
         self.default_c = 2
         self.default_d = 2
         self.default_e = 2
