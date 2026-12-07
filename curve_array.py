@@ -1,5 +1,4 @@
 import maya.cmds as cmds
-import sympy
 
 from PySide2 import QtWidgets, QtCore
 
@@ -105,6 +104,19 @@ class CurveArray():
         c = self.c_input.value()
         d = self.d_input.value()
         e = self.e_input.value()
+
+        for element_index in range(copies):
+            # Create new group
+            new_mesh_group = cmds.duplicate(ref_mesh_group,
+                                            name=group_name)
+            all_mesh_groups.append(new_mesh_group[0])
+
+            # Move group to proper location in array
+            cmds.select(new_mesh_group[0], r=True)
+            coord1 = spacing*element_index
+            coord2 = a*coord1**4 + b*coord1**3 + c*coord1**2 + d*coord1 + e
+
+            cmds.move(coord1, 0, coord2, r=True)
 
         # Cleanup (group all groups, delete reference group)
         cmds.group(all_mesh_groups, name=final_name)
