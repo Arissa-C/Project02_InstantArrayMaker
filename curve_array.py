@@ -36,14 +36,16 @@ class CurveArray():
 
         self.spacing_input = QtWidgets.QDoubleSpinBox()
         self.spacing_input.setMinimum(0.1)
-        self.spacing_label = QtWidgets.QLabel("Mesh spacing")
+        self.spacing_label = QtWidgets.QLabel("Spacing between copies")
         submenu_layout.addRow(self.spacing_label, self.spacing_input)
 
-        submenu_layout.addSpacing(10)
-        self.polynomial_label =\
-            QtWidgets.QLabel("Polynomial settings\n"
-                             + "(Ax^4 + Bx^3 + Cx^2 + Dx + E)")
-        submenu_layout.addWidget(self.polynomial_label)
+        submenu_layout.addItem(QtWidgets.QSpacerItem(1, 20))
+        self.polynomial_label_1 = QtWidgets.QLabel("Polynomial curve settings")
+        self.polynomial_label_2 = QtWidgets.QLabel(
+            "(Ax^4 + Bx^3 + Cx^2 + Dx + E)")
+        submenu_layout.addRow(self.polynomial_label_1)
+        submenu_layout.addRow(self.polynomial_label_2)
+        submenu_layout.addItem(QtWidgets.QSpacerItem(1, 5))
 
         self.a_input = QtWidgets.QDoubleSpinBox()
         self.a_input.setMinimum(0.1)
@@ -57,7 +59,7 @@ class CurveArray():
 
         self.c_input = QtWidgets.QDoubleSpinBox()
         self.c_input.setMinimum(0.1)
-        self.c_label = QtWidgets.QLabel("D")
+        self.c_label = QtWidgets.QLabel("C")
         submenu_layout.addRow(self.c_label, self.c_input)
 
         self.d_input = QtWidgets.QDoubleSpinBox()
@@ -67,7 +69,7 @@ class CurveArray():
 
         self.e_input = QtWidgets.QDoubleSpinBox()
         self.e_input.setMinimum(0.1)
-        self.e_label = QtWidgets.QLabel("Mesh spacing")
+        self.e_label = QtWidgets.QLabel("E")
         submenu_layout.addRow(self.e_label, self.e_input)
 
         # Nest within groupbox
