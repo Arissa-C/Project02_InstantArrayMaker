@@ -15,6 +15,9 @@ class ScatterArray():
         # X distribution width (slider/dspinbox)
         # Y distribution width (slider/dspinbox)
         # Conform to surface (checkbox)
+        #   Conform to surface x values
+        #   Conform to surface y values
+        #   Conform to surface z values
         # Select surface (button)
         #   Sets current selected surface as surface to conform to
 
