@@ -1,29 +1,23 @@
 import importlib
 
+from shiboken2 import wrapInstance
 from PySide2 import QtWidgets, QtCore
 import maya.cmds as cmds
+import maya.OpenMayaUI as omui
 import string
 
 import linear_array
 import radial_array
 import curve_array
 import scatter_array
-
-from shiboken2 import wrapInstance
-'''
-from linear_array import LinearArray
-from radial_array import RadialArray
-from curve_array import CurveArray
-from scatter_array import ScatterArray
-'''
-
-import maya.OpenMayaUI as omui
+import name_validator
 
 
 importlib.reload(linear_array)
 importlib.reload(radial_array)
 importlib.reload(curve_array)
 importlib.reload(scatter_array)
+importlib.reload(name_validator)
 
 
 def get_main_maya_window():
