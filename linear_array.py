@@ -18,6 +18,7 @@ class LinearArray():
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
         self.default_z_copies = 3
         self.default_z_spacing = 3.0
+        self.default_center_enabled = QtCore.Qt.CheckState.Checked
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -70,6 +71,11 @@ class LinearArray():
         spacing_row.addWidget(self.z_spacing_input)
         submenu_layout.addWidget(spacing_row_label)
         submenu_layout.addLayout(spacing_row)
+
+        submenu_layout.addSpacing(10)
+        self.center_checkbox = QtWidgets.QCheckBox(
+            "Center array around original mesh")
+        submenu_layout.addWidget(self.center_checkbox)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Linear Array Parameters")
@@ -140,3 +146,4 @@ class LinearArray():
         self.x_spacing_input.setValue(self.default_x_spacing)
         self.y_spacing_input.setValue(self.default_y_spacing)
         self.z_spacing_input.setValue(self.default_z_spacing)
+        self.center_checkbox.setCheckState(self.default_center_enabled)
