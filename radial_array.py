@@ -30,12 +30,12 @@ class RadialArray():
         submenu_layout.addRow(self.rotation_label, self.rotation_checkbox)
 
         self.copies_input = QtWidgets.QSpinBox()
-        self.copies_input.setMinimum(1)
+        self.copies_input.setRange(1, 1000)
         self.copies_label = QtWidgets.QLabel("Copies around circle")
         submenu_layout.addRow(self.copies_label, self.copies_input)
 
         self.radius_input = QtWidgets.QDoubleSpinBox()
-        self.radius_input.setMinimum(0.1)
+        self.radius_input.setRange(0.1, 1000)
         self.radius_label = QtWidgets.QLabel("Distance from center")
         submenu_layout.addRow(self.radius_label, self.radius_input)
 
