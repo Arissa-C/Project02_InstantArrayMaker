@@ -86,7 +86,7 @@ class CurveArray():
     def create_array(self, working_meshes, final_name):
         # Create radial array
         # INPUT: working mesh list, final group name
-        
+
         # Duplicate working meshes and group into reference group
         # Preserves relative transforms of original meshes
         group_name = "curve_element"
