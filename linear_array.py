@@ -115,6 +115,11 @@ class LinearArray():
         y_spacing = self.y_spacing_input.value()
         z_spacing = self.z_spacing_input.value()
 
+        should_center = self.center_checkbox.isChecked()
+        x_centering = x_spacing*(x_range-1)/2 if should_center else 0
+        y_centering = y_spacing*(y_range-1)/2 if should_center else 0
+        z_centering = z_spacing*(z_range-1)/2 if should_center else 0
+
         for x_index in range(x_range):
             for y_index in range(y_range):
                 for z_index in range(z_range):
@@ -125,9 +130,9 @@ class LinearArray():
 
                     # Move group to proper location in array
                     cmds.select(new_mesh_group[0], r=True)
-                    x_coord = x_spacing*x_index
-                    y_coord = y_spacing*y_index
-                    z_coord = z_spacing*z_index
+                    x_coord = x_spacing*x_index - x_centering
+                    y_coord = y_spacing*y_index - y_centering
+                    z_coord = z_spacing*z_index - z_centering
                     cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
