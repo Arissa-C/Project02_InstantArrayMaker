@@ -21,10 +21,15 @@ class ScatterArray():
         #   Sets current selected surface as surface to conform to
 
         # Default parameters
-        self.default_copies = 10
-        self.default_x_width = 20.0
-        self.default_y_width = 20.0
-        self.default_z_width = 20.0
+        self.default_x_enabled = QtCore.Qt.CheckState.Checked
+        self.default_x_copies = 3
+        self.default_x_width = 3
+        self.default_y_enabled = QtCore.Qt.CheckState.Checked
+        self.default_y_copies = 3
+        self.default_y_width = 3
+        self.default_z_enabled = QtCore.Qt.CheckState.Checked
+        self.default_z_copies = 3
+        self.default_z_width = 3
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -37,6 +42,7 @@ class ScatterArray():
         submenu_form_layout = QtWidgets.QFormLayout()
 
         # Features here
+
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Scatter Array Parameters")
