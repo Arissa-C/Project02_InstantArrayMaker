@@ -39,7 +39,8 @@ class CurveArray():
         submenu_layout.addRow(self.spacing_label, self.spacing_input)
 
         submenu_layout.addItem(QtWidgets.QSpacerItem(1, 20))
-        self.polynomial_label_1 = QtWidgets.QLabel("Polynomial curve settings")
+        self.polynomial_label_1 =\
+            QtWidgets.QLabel("Coefficient settings")
         self.polynomial_label_2 = QtWidgets.QLabel(
             "(Ax^4 + Bx^3 + Cx^2 + Dx + E)")
         submenu_layout.addRow(self.polynomial_label_1)
