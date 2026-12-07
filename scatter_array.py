@@ -1,4 +1,5 @@
 import maya.cmds as cmds
+import random
 
 from PySide2 import QtWidgets, QtCore
 
@@ -23,11 +24,11 @@ class ScatterArray():
         # Default parameters
         self.default_copies = 10
         self.default_x_enabled = QtCore.Qt.CheckState.Checked
-        self.default_x_width = 20
+        self.default_x_width = 20.0
         self.default_y_enabled = QtCore.Qt.CheckState.Checked
-        self.default_y_width = 20
+        self.default_y_width = 20.0
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
-        self.default_z_width = 20
+        self.default_z_width = 20.0
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -63,14 +64,14 @@ class ScatterArray():
         submenu_layout.addSpacing(10)
         width_row_label = QtWidgets.QLabel("Scatter width per axis")
         width_row = QtWidgets.QHBoxLayout()
-        self.x_width_input = QtWidgets.QSpinBox()
-        self.x_width_input.setMinimum(1)
+        self.x_width_input = QtWidgets.QDoubleSpinBox()
+        self.x_width_input.setMinimum(0.1)
         width_row.addWidget(self.x_width_input)
-        self.y_width_input = QtWidgets.QSpinBox()
-        self.y_width_input.setMinimum(1)
+        self.y_width_input = QtWidgets.QDoubleSpinBox()
+        self.y_width_input.setMinimum(0.1)
         width_row.addWidget(self.y_width_input)
-        self.z_width_input = QtWidgets.QSpinBox()
-        self.z_width_input.setMinimum(1)
+        self.z_width_input = QtWidgets.QDoubleSpinBox()
+        self.z_width_input.setMinimum(0.1)
         width_row.addWidget(self.z_width_input)
         submenu_layout.addWidget(width_row_label)
         submenu_layout.addLayout(width_row)
@@ -101,6 +102,26 @@ class ScatterArray():
         all_mesh_groups = []
 
         # Actual array loop
+        copies = self.copies_input.value()
+        x_enabled = self.x_enable_checkbox.isChecked()
+        y_enabled = self.x_enable_checkbox.isChecked()
+        z_enabled = self.x_enable_checkbox.isChecked()
+        x_width = self.x_width_input.value()
+        y_width = self.y_width_input.value()
+        z_width = self.z_width_input.value()
+
+        for element_index in range(copies):
+            # Create new group
+            new_mesh_group = cmds.duplicate(ref_mesh_group,
+                                            name=group_name)
+            all_mesh_groups.append(new_mesh_group[0])
+
+            # Move group to proper location in array
+            cmds.select(new_mesh_group[0], r=True)
+            x_coord = random.random()*x_width if x_enabled else 0
+            y_coord = random.random()*y_width if y_enabled else 0
+            z_coord = random.random()*z_width if z_enabled else 0
+            cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
         cmds.group(all_mesh_groups, name=final_name)
