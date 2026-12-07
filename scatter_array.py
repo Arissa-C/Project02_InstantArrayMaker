@@ -27,6 +27,7 @@ class ScatterArray():
         self.default_y_width = 10.0
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
         self.default_z_width = 10.0
+        self.default_center_enabled = QtCore.Qt.CheckState.Checked
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -74,6 +75,11 @@ class ScatterArray():
         submenu_layout.addWidget(width_row_label)
         submenu_layout.addLayout(width_row)
 
+        submenu_layout.addSpacing(10)
+        self.center_checkbox = QtWidgets.QCheckBox(
+            "Center array around original mesh")
+        submenu_layout.addWidget(self.center_checkbox)
+
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Scatter Array Parameters")
         submenu_group_box.setLayout(submenu_layout)
@@ -108,6 +114,9 @@ class ScatterArray():
         y_width = self.y_width_input.value()
         z_width = self.z_width_input.value()
 
+        should_center = self.center_checkbox.isChecked()
+        centering = 0.5 if should_center else 0
+
         for element_index in range(copies):
             # Create new group
             new_mesh_group = cmds.duplicate(ref_mesh_group,
@@ -116,9 +125,9 @@ class ScatterArray():
 
             # Move group to proper location in array
             cmds.select(new_mesh_group[0], r=True)
-            x_coord = (random.random()-0.5)*x_width if x_enabled else 0
-            y_coord = (random.random()-0.5)*y_width if y_enabled else 0
-            z_coord = (random.random()-0.5)*z_width if z_enabled else 0
+            x_coord = (random.random()-centering)*x_width if x_enabled else 0
+            y_coord = (random.random()-centering)*y_width if y_enabled else 0
+            z_coord = (random.random()-centering)*z_width if z_enabled else 0
             cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
@@ -135,3 +144,4 @@ class ScatterArray():
         self.x_width_input.setValue(self.default_x_width)
         self.y_width_input.setValue(self.default_y_width)
         self.z_width_input.setValue(self.default_z_width)
+        self.center_checkbox.setCheckState(self.default_center_enabled)
