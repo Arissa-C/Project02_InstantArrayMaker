@@ -10,7 +10,7 @@ class CurveArray():
 
         # Default parameters
         self.default_copies = 5
-        self.default_spacing = 3.0
+        self.default_spacing = 0.1
         self.default_a = 0
         self.default_b = 0
         self.default_c = 2
@@ -47,27 +47,27 @@ class CurveArray():
         submenu_layout.addItem(QtWidgets.QSpacerItem(1, 5))
 
         self.a_input = QtWidgets.QDoubleSpinBox()
-        self.a_input.setMinimum(0.1)
+        self.a_input.setRange(-1000, 1000)
         self.a_label = QtWidgets.QLabel("A")
         submenu_layout.addRow(self.a_label, self.a_input)
 
         self.b_input = QtWidgets.QDoubleSpinBox()
-        self.b_input.setMinimum(0.1)
+        self.b_input.setRange(-1000, 1000)
         self.b_label = QtWidgets.QLabel("B")
         submenu_layout.addRow(self.b_label, self.b_input)
 
         self.c_input = QtWidgets.QDoubleSpinBox()
-        self.c_input.setMinimum(0.1)
+        self.c_input.setRange(-1000, 1000)
         self.c_label = QtWidgets.QLabel("C")
         submenu_layout.addRow(self.c_label, self.c_input)
 
         self.d_input = QtWidgets.QDoubleSpinBox()
-        self.d_input.setMinimum(0.1)
+        self.d_input.setRange(-1000, 1000)
         self.d_label = QtWidgets.QLabel("D")
         submenu_layout.addRow(self.d_label, self.d_input)
 
         self.e_input = QtWidgets.QDoubleSpinBox()
-        self.e_input.setMinimum(0.1)
+        self.e_input.setRange(-1000, 1000)
         self.e_label = QtWidgets.QLabel("E")
         submenu_layout.addRow(self.e_label, self.e_input)
 
