@@ -105,9 +105,13 @@ class LinearArray():
         all_mesh_groups = []
 
         # Actual array loop
-        for x in range(x_range):
-            for y in range(y_range):
-                for z in range(z_range):
+        x_spacing = self.x_spacing_input.value()
+        y_spacing = self.y_spacing_input.value()
+        z_spacing = self.z_spacing_input.value()
+
+        for x_index in range(x_range):
+            for y_index in range(y_range):
+                for z_index in range(z_range):
                     # Create new group
                     new_mesh_group = cmds.duplicate(ref_mesh_group,
                                                     name=group_name)
@@ -115,10 +119,9 @@ class LinearArray():
 
                     # Move group to proper location in array
                     cmds.select(new_mesh_group[0], r=True)
-                    x_coord, y_coord, z_coord =\
-                        (self.x_spacing_input.value()*x,
-                         self.y_spacing_input.value()*y,
-                         self.z_spacing_input.value()*z)
+                    x_coord = x_spacing*x_index
+                    y_coord = y_spacing*y_index
+                    z_coord = z_spacing*z_index
                     cmds.move(x_coord, y_coord, z_coord, r=True)
 
         # Cleanup (group all groups, delete reference group)
