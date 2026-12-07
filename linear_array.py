@@ -11,13 +11,13 @@ class LinearArray():
         # Parameter defaults
         self.default_x_enabled = QtCore.Qt.CheckState.Checked
         self.default_x_copies = 3
-        self.default_x_spacing = 3
+        self.default_x_spacing = 3.0
         self.default_y_enabled = QtCore.Qt.CheckState.Checked
         self.default_y_copies = 3
-        self.default_y_spacing = 3
+        self.default_y_spacing = 3.0
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
         self.default_z_copies = 3
-        self.default_z_spacing = 3
+        self.default_z_spacing = 3.0
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -45,13 +45,13 @@ class LinearArray():
         copies_row_label = QtWidgets.QLabel("Copies per axis")
         copies_row = QtWidgets.QHBoxLayout()
         self.x_copies_input = QtWidgets.QSpinBox()
-        self.x_copies_input.setMinimum(1)
+        self.x_copies_input.setRange(1, 1000)
         copies_row.addWidget(self.x_copies_input)
         self.y_copies_input = QtWidgets.QSpinBox()
-        self.y_copies_input.setMinimum(1)
+        self.y_copies_input.setRange(1, 1000)
         copies_row.addWidget(self.y_copies_input)
         self.z_copies_input = QtWidgets.QSpinBox()
-        self.z_copies_input.setMinimum(1)
+        self.z_copies_input.setRange(1, 1000)
         copies_row.addWidget(self.z_copies_input)
         submenu_layout.addWidget(copies_row_label)
         submenu_layout.addLayout(copies_row)
@@ -59,14 +59,14 @@ class LinearArray():
         submenu_layout.addSpacing(10)
         spacing_row_label = QtWidgets.QLabel("Spacing per axis")
         spacing_row = QtWidgets.QHBoxLayout()
-        self.x_spacing_input = QtWidgets.QSpinBox()
-        self.x_spacing_input.setMinimum(1)
+        self.x_spacing_input = QtWidgets.QDoubleSpinBox()
+        self.x_spacing_input.setRange(0.1, 1000)
         spacing_row.addWidget(self.x_spacing_input)
-        self.y_spacing_input = QtWidgets.QSpinBox()
-        self.y_spacing_input.setMinimum(1)
+        self.y_spacing_input = QtWidgets.QDoubleSpinBox()
+        self.y_spacing_input.setRange(0.1, 1000)
         spacing_row.addWidget(self.y_spacing_input)
-        self.z_spacing_input = QtWidgets.QSpinBox()
-        self.z_spacing_input.setMinimum(1)
+        self.z_spacing_input = QtWidgets.QDoubleSpinBox()
+        self.z_spacing_input.setRange(0.1, 1000)
         spacing_row.addWidget(self.z_spacing_input)
         submenu_layout.addWidget(spacing_row_label)
         submenu_layout.addLayout(spacing_row)
