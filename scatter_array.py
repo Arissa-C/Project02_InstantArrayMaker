@@ -11,7 +11,6 @@ class ScatterArray():
 
         # USER-DEFINED PARAMETERS
         # Total number of copies (slider/dspinbox)
-        # Seed (QTextEdit)
         # X distribution width (slider/dspinbox)
         # Y distribution width (slider/dspinbox)
         # Conform to surface (checkbox)
@@ -20,6 +19,12 @@ class ScatterArray():
         #   Conform to surface z values
         # Select surface (button)
         #   Sets current selected surface as surface to conform to
+
+        # Default parameters
+        self.default_copies = 10
+        self.default_x_width = 20.0
+        self.default_y_width = 20.0
+        self.default_z_width = 20.0
 
         # Main attributes
         self.submenu = self.make_submenu()
