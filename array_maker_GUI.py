@@ -69,12 +69,14 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         # CONSIDER Checkbox, center array using original mesh transform
         self.add_btn = QtWidgets.QPushButton("Add Selected Mesh")
         self.remove_btn = QtWidgets.QPushButton("Remove Selected Mesh")
+        self.clear_btn = QtWidgets.QPushButton("Clear Mesh List")
         self.reset_btn = QtWidgets.QPushButton("Reset all parameters")
         self.create_btn = QtWidgets.QPushButton("Create array")
 
         self.mesh_buttons = QtWidgets.QVBoxLayout()
         self.mesh_buttons.addWidget(self.add_btn)
         self.mesh_buttons.addWidget(self.remove_btn)
+        self.mesh_buttons.addWidget(self.clear_btn)
         self.mesh_buttons.addWidget(self.reset_btn)
         self.mesh_buttons.addWidget(self.create_btn)
 
@@ -103,13 +105,14 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def create_connections(self):
         # Connect buttons to respective functions
-        self.add_btn.clicked.connect(self.add_mesh)
-        self.remove_btn.clicked.connect(self.remove_mesh)
+        self.add_btn.clicked.connect(self.add_meshes)
+        self.remove_btn.clicked.connect(self.remove_meshes)
+        self.clear_btn.clicked.connect(self.clear_meshes)
         self.reset_btn.clicked.connect(self.reset_values)
         self.create_btn.clicked.connect(self.create)
         self.array_dropdown.activated.connect(self.change_menu)
 
-    def add_mesh(self):
+    def add_meshes(self):
         # Add selected meshes to working list
         # Call update mesh list display
         meshes = cmds.ls(sl=True)
@@ -118,7 +121,7 @@ class ArrayMakerGUI(QtWidgets.QDialog):
                 self.working_meshes.append(mesh)
         self.update_mesh_list_display()
 
-    def remove_mesh(self):
+    def remove_meshes(self):
         # Remove selected meshes from working list
         # Grab selected mesh via helper method
         # Call update mesh list display
@@ -126,6 +129,11 @@ class ArrayMakerGUI(QtWidgets.QDialog):
         for mesh in meshes:
             if mesh in self.working_meshes:
                 self.working_meshes.remove(mesh)
+        self.update_mesh_list_display()
+
+    def clear_meshes(self):
+        # Empty working mesh list
+        self.working_meshes.clear()
         self.update_mesh_list_display()
 
     def update_mesh_list_display(self):
@@ -142,10 +150,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
 
     def reset_values(self):
         # Reset user-defined parameters
-        # (clear mesh list, reset all submenu parameters)
-        self.working_meshes.clear()
+        # (reset all submenu parameters)
         self.current_array.reset_to_defaults()
-        self.update_mesh_list_display()
 
     def create(self):
         # Create mesh in Maya
