@@ -39,6 +39,12 @@ class CurveArray():
         self.spacing_label = QtWidgets.QLabel("Mesh spacing")
         submenu_layout.addRow(self.spacing_label, self.spacing_input)
 
+        submenu_layout.addSpacing(10)
+        self.polynomial_label =\
+            QtWidgets.QLabel("Polynomial settings\n"
+                             + "(Ax^4 + Bx^3 + Cx^2 + Dx + E)")
+        submenu_layout.addWidget(self.polynomial_label)
+
         self.a_input = QtWidgets.QDoubleSpinBox()
         self.a_input.setMinimum(0.1)
         self.a_label = QtWidgets.QLabel("A")
@@ -80,8 +86,6 @@ class CurveArray():
         # Create radial array
         # INPUT: working mesh list, final group name
         pass
-
-        sympy.integrate()
 
     def reset_to_defaults(self):
         self.copies_input.setValue(self.default_copies)
