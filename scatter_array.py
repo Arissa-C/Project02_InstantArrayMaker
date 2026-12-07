@@ -21,14 +21,12 @@ class ScatterArray():
         #   Sets current selected surface as surface to conform to
 
         # Default parameters
+        self.default_copies = 10
         self.default_x_enabled = QtCore.Qt.CheckState.Checked
-        self.default_x_copies = 10
         self.default_x_width = 20
         self.default_y_enabled = QtCore.Qt.CheckState.Checked
-        self.default_y_copies = 10
         self.default_y_width = 20
         self.default_z_enabled = QtCore.Qt.CheckState.Checked
-        self.default_z_copies = 10
         self.default_z_width = 20
 
         # Main attributes
@@ -42,6 +40,15 @@ class ScatterArray():
         submenu_layout = QtWidgets.QVBoxLayout()
 
         # Features here
+        copies_row_label = QtWidgets.QLabel("Copies")
+        copies_row = QtWidgets.QHBoxLayout()
+        self.copies_input = QtWidgets.QSpinBox()
+        self.copies_input.setMinimum(1)
+        copies_row.addWidget(copies_row_label)
+        copies_row.addWidget(self.copies_input)
+        submenu_layout.addLayout(copies_row)
+
+        submenu_layout.addSpacing(10)
         check_row_label = QtWidgets.QLabel("Axes enabled")
         check_row = QtWidgets.QHBoxLayout()
         self.x_enable_checkbox = QtWidgets.QCheckBox("X axis")
@@ -54,22 +61,7 @@ class ScatterArray():
         submenu_layout.addLayout(check_row)
 
         submenu_layout.addSpacing(10)
-        copies_row_label = QtWidgets.QLabel("Copies per axis")
-        copies_row = QtWidgets.QHBoxLayout()
-        self.x_copies_input = QtWidgets.QSpinBox()
-        self.x_copies_input.setMinimum(1)
-        copies_row.addWidget(self.x_copies_input)
-        self.y_copies_input = QtWidgets.QSpinBox()
-        self.y_copies_input.setMinimum(1)
-        copies_row.addWidget(self.y_copies_input)
-        self.z_copies_input = QtWidgets.QSpinBox()
-        self.z_copies_input.setMinimum(1)
-        copies_row.addWidget(self.z_copies_input)
-        submenu_layout.addWidget(copies_row_label)
-        submenu_layout.addLayout(copies_row)
-
-        submenu_layout.addSpacing(10)
-        width_row_label = QtWidgets.QLabel("Distribution width per axis")
+        width_row_label = QtWidgets.QLabel("Scatter width per axis")
         width_row = QtWidgets.QHBoxLayout()
         self.x_width_input = QtWidgets.QSpinBox()
         self.x_width_input.setMinimum(1)
@@ -104,9 +96,7 @@ class ScatterArray():
         self.x_enable_checkbox.setCheckState(self.default_x_enabled)
         self.y_enable_checkbox.setCheckState(self.default_y_enabled)
         self.z_enable_checkbox.setCheckState(self.default_z_enabled)
-        self.x_copies_input.setValue(self.default_x_copies)
-        self.y_copies_input.setValue(self.default_y_copies)
-        self.z_copies_input.setValue(self.default_z_copies)
+        self.copies_input.setValue(self.default_copies)
         self.x_width_input.setValue(self.default_x_width)
         self.y_width_input.setValue(self.default_y_width)
         self.z_width_input.setValue(self.default_z_width)
