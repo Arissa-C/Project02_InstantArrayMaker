@@ -29,12 +29,12 @@ class CurveArray():
 
         # Features here
         self.copies_input = QtWidgets.QSpinBox()
-        self.copies_input.setMinimum(1)
+        self.copies_input.setRange(1, 1000)
         self.copies_label = QtWidgets.QLabel("Copies on curve")
         submenu_layout.addRow(self.copies_label, self.copies_input)
 
         self.spacing_input = QtWidgets.QDoubleSpinBox()
-        self.spacing_input.setMinimum(0.1)
+        self.spacing_input.setRange(0.1, 1000.0)
         self.spacing_label = QtWidgets.QLabel("Spacing between copies")
         submenu_layout.addRow(self.spacing_label, self.spacing_input)
 
