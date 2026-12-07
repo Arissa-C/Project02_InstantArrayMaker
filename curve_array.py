@@ -11,12 +11,12 @@ class CurveArray():
 
         # Default parameters
         self.default_copies = 5
-        self.default_spacing = 3
+        self.default_spacing = 3.0
         self.default_a = 0
         self.default_b = 0
         self.default_c = 2
         self.default_d = 2
-        self.default_d = 2
+        self.default_e = 2
 
         # Main attributes
         self.submenu = self.make_submenu()
@@ -26,13 +26,47 @@ class CurveArray():
     def make_submenu(self):
         # Return submenu for display
         # Called by main GUI
-        submenu_form_layout = QtWidgets.QFormLayout()
+        submenu_layout = QtWidgets.QFormLayout()
 
         # Features here
+        self.copies_input = QtWidgets.QSpinBox()
+        self.copies_input.setMinimum(1)
+        self.copies_label = QtWidgets.QLabel("Copies on curve")
+        submenu_layout.addRow(self.copies_label, self.copies_input)
+
+        self.spacing_input = QtWidgets.QDoubleSpinBox()
+        self.spacing_input.setMinimum(0.1)
+        self.spacing_label = QtWidgets.QLabel("Mesh spacing")
+        submenu_layout.addRow(self.spacing_label, self.spacing_input)
+
+        self.a_input = QtWidgets.QDoubleSpinBox()
+        self.a_input.setMinimum(0.1)
+        self.a_label = QtWidgets.QLabel("A")
+        submenu_layout.addRow(self.a_label, self.a_input)
+
+        self.b_input = QtWidgets.QDoubleSpinBox()
+        self.b_input.setMinimum(0.1)
+        self.b_label = QtWidgets.QLabel("B")
+        submenu_layout.addRow(self.b_label, self.b_input)
+
+        self.c_input = QtWidgets.QDoubleSpinBox()
+        self.c_input.setMinimum(0.1)
+        self.c_label = QtWidgets.QLabel("D")
+        submenu_layout.addRow(self.c_label, self.c_input)
+
+        self.d_input = QtWidgets.QDoubleSpinBox()
+        self.d_input.setMinimum(0.1)
+        self.d_label = QtWidgets.QLabel("D")
+        submenu_layout.addRow(self.d_label, self.d_input)
+
+        self.e_input = QtWidgets.QDoubleSpinBox()
+        self.e_input.setMinimum(0.1)
+        self.e_label = QtWidgets.QLabel("Mesh spacing")
+        submenu_layout.addRow(self.e_label, self.e_input)
 
         # Nest within groupbox
         submenu_group_box = QtWidgets.QGroupBox("Curve Array Parameters")
-        submenu_group_box.setLayout(submenu_form_layout)
+        submenu_group_box.setLayout(submenu_layout)
 
         return submenu_group_box
 
@@ -50,4 +84,10 @@ class CurveArray():
         sympy.integrate()
 
     def reset_to_defaults(self):
-        pass
+        self.copies_input.setValue(self.default_copies)
+        self.spacing_input.setValue(self.default_spacing)
+        self.a_input.setValue(self.default_a)
+        self.b_input.setValue(self.default_b)
+        self.c_input.setValue(self.default_c)
+        self.d_input.setValue(self.default_d)
+        self.e_input.setValue(self.default_e)
