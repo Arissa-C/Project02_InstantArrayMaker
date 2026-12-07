@@ -90,7 +90,23 @@ class ScatterArray():
     def create_array(self, working_meshes, final_name):
         # Create radial array
         # INPUT: working mesh list, final group name
-        pass
+
+        # Duplicate working meshes and group into reference group
+        # Preserves relative transforms of original meshes
+        group_name = "scatter_element"
+        ref_meshes = cmds.duplicate(working_meshes)
+        ref_mesh_group = cmds.group(ref_meshes, name="reference_group")
+
+        # Set up list to be grouped later
+        all_mesh_groups = []
+
+        # Actual array loop
+
+        # Cleanup (group all groups, delete reference group)
+        cmds.group(all_mesh_groups, name=final_name)
+        cmds.select(clear=True)
+        cmds.select(ref_mesh_group)
+        cmds.delete()
 
     def reset_to_defaults(self):
         self.x_enable_checkbox.setCheckState(self.default_x_enabled)
