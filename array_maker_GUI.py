@@ -188,6 +188,8 @@ class ArrayMakerGUI(QtWidgets.QDialog):
             self.name_input_label.setText(self.default_name_input_label)
             self.current_array.create_array(self.working_meshes,
                                             self.name_input.text())
+        else:
+            self.name_input_label.setText(self.default_name_input_label)
 
     def change_menu(self, index):
         # Change GUI to display correct submenu
